@@ -1,0 +1,28 @@
+.hub{max-width:1000px; margin:0 auto; padding:60px 40px 80px; text-align:center;}
+.hub-intro .eyebrow{
+  font-family:'Playfair Display', serif; font-style:italic; font-weight:500;
+  color:var(--magenta); font-size:17px; margin-bottom:6px;
+}
+.hub-intro h1{font-size:38px; font-weight:800; color:var(--magenta); margin:0 0 8px; letter-spacing:-.8px;}
+.hub-intro p{color:var(--text-body); font-size:14.5px; margin:0 0 46px;}
+
+.hub-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+.hub-card{
+  background:var(--card); border-radius:18px; padding:30px 22px; text-align:left;
+  box-shadow:0 2px 14px rgba(0,0,0,.05); transition:transform .2s ease, box-shadow .2s ease;
+}
+.hub-card:hover{transform:translateY(-4px); box-shadow:0 8px 22px rgba(0,0,0,.09);}
+.hub-card-icon{
+  width:50px; height:50px; border-radius:50%; background:var(--magenta-deep); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:16px;
+}
+.hub-card h3{font-size:16px; font-weight:800; color:var(--magenta-deep); margin:0 0 6px;}
+.hub-card p{font-size:12.5px; color:var(--text-body); line-height:1.55; margin:0;}
+
+@media(max-width:900px){
+  .hub{padding:40px 20px 60px;}
+  .hub-grid{grid-template-columns:1fr 1fr; gap:16px;}
+}
+@media(max-width:560px){
+  .hub-grid{grid-template-columns:1fr;}
+}

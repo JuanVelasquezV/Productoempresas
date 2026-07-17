@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipo Producto Empresas | Comfama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --magenta:#E31C82;
+    --magenta-dark:#9C1259;
+    --magenta-deep:#7A0E45;
+    --pink-soft:#F4A9CC;
+    --pink-pale:#FBE1EC;
+    --bg:#F2F1EF;
+    --card:#FFFFFF;
+    --text-dark:#262626;
+    --text-body:#6E6E6E;
+    --max-w:1180px;
+    --header-h:76px;
+    --nav-h:64px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0; height:100%; overflow:hidden;}
+  body{
+    font-family:'Manrope', sans-serif;
+    color:var(--text-dark);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    font-size:15px;
+    line-height:1.5;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4,h5{margin:0;}
+  ::selection{background:var(--pink-soft); color:var(--magenta-deep);}
+
+  .eyebrow{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:500;
+    color:var(--magenta);
+    font-size:17px;
+    margin:0 0 6px;
+    letter-spacing:.2px;
+  }
+
+  /* ============ HEADER (fixed, always visible) ============ */
+  header{
+    position:fixed; top:0; left:0; right:0; height:var(--header-h);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 44px; background:var(--card); z-index:100;
+    border-bottom:1px solid #e7e5e1;
+  }
+  .brand{display:flex; align-items:center; gap:18px;}
+  .logo{height:28px; width:auto; display:block;}
+  .divider{width:1px; height:22px; background:#d9d7d3;}
+  .page-title{font-size:16.5px; font-weight:700; color:var(--text-dark); letter-spacing:-.1px;}
+  .page-title span{color:var(--magenta);}
+  .pill-btn{
+    background:var(--magenta); color:#fff; border:none;
+    padding:10px 22px; border-radius:24px; font-size:12.5px; font-weight:700; letter-spacing:.3px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .pill-btn i{font-size:11px;}
+  .top-menu{
+    display:flex; align-items:center; gap:4px; background:#fff;
+    border-radius:999px; padding:6px; box-shadow:0 2px 10px rgba(0,0,0,.06);
+  }
+  .top-menu a{font-size:13px; font-weight:700; color:var(--text-dark); padding:10px 20px; border-radius:999px; transition:.2s;}
+  .top-menu a:hover:not(.active){color:var(--magenta);}
+  .top-menu a.active{background:#ececec; color:var(--text-dark);}
+  .top-menu a:first-child.active{background:var(--pink-pale); color:var(--magenta-deep);}
+
+  /* ============ SLIDES CONTAINER ============ */
+  .slides{
+    position:fixed; top:var(--header-h); left:0; right:0; bottom:var(--nav-h);
+    overflow:hidden; visibility:hidden;
+  }
+  .slide{
+    position:absolute; top:0; left:0;
+    width:100%; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:22px 60px;
+    opacity:0; pointer-events:none;
+    transition:opacity .45s ease;
+  }
+  .slide.active{opacity:1; pointer-events:auto;}
+  .slide-inner{max-width:var(--max-w); width:100%; overflow:hidden; transform-origin:center center; will-change:transform;}
+
+  .slide-head{text-align:center; margin-bottom:26px;}
+  .slide-head h2{font-size:30px; font-weight:800; color:var(--magenta); letter-spacing:-.6px;}
+  .slide-head .eyebrow{text-align:center; font-size:16px;}
+
+  /* ============ BOTTOM NAV BAR ============ */
+  .bottom-nav{
+    position:fixed; bottom:0; left:0; right:0; height:var(--nav-h);
+    background:var(--card); border-top:1px solid #e7e5e1; z-index:100;
+    display:flex; align-items:center; justify-content:center; gap:26px; padding:0 30px;
+  }
+  .nav-arrow{
+    width:36px; height:36px; border-radius:50%; border:1.5px solid var(--pink-soft);
+    background:#fff; color:var(--magenta-deep); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:13px; transition:.2s; margin:0; padding:0; flex-shrink:0;
+  }
+  .nav-arrow:hover{background:var(--magenta); color:#fff; border-color:var(--magenta);}
+  .nav-arrow:disabled{opacity:.3; cursor:default; background:#fff; color:var(--magenta-deep); border-color:var(--pink-soft);}
+  .dots{display:flex; gap:9px; align-items:center;}
+  .dot{
+    width:8px; height:8px; border-radius:50%; background:#e0dedb; cursor:pointer; transition:.25s;
+  }
+  .dot.active{background:var(--magenta); width:22px; border-radius:5px;}
+  .slide-counter{
+    position:absolute; right:30px; font-size:12px; color:var(--text-body); font-weight:600;
+    letter-spacing:.5px; font-variant-numeric:tabular-nums;
+  }
+
+  /* ============ HERO / PORTADA ============ */
+  .hero-slide{text-align:center;}
+  .hero-slide h1{
+    font-size:clamp(34px,5vw,54px); font-weight:800; color:var(--magenta);
+    line-height:1.08; margin-bottom:20px; letter-spacing:-1.2px;
+  }
+  .hero-badge{
+    display:inline-block; background:#E3E1DD; color:#555;
+    font-family:'Playfair Display', serif; font-style:italic; font-weight:500;
+    font-size:18px; padding:12px 30px; border-radius:30px; margin-bottom:34px;
+  }
+  .purpose-title{
+    font-family:'Playfair Display', serif; font-style:italic; font-weight:600;
+    color:var(--magenta); font-size:24px; margin-bottom:16px;
+  }
+  .purpose-text{
+    max-width:640px; margin:0 auto; color:var(--text-body);
+    font-size:15px; line-height:1.7;
+  }
+
+  /* ============ TEAM CAROUSEL ============ */
+  .team-carousel{
+    display:flex; align-items:center; gap:10px;
+    max-width:680px; margin:0 auto;
+  }
+  .team-carousel .nav-arrow{flex:0 0 auto;}
+  .team-track{
+    display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-behavior:smooth; padding:60px 4px 4px; flex:1 1 auto; min-width:0;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  .team-track::-webkit-scrollbar{display:none;}
+  .team-card{
+    text-align:center; scroll-snap-align:start; flex:0 0 calc((100% - 4*14px)/5);
+  }
+  .avatar-block{
+    width:100%; aspect-ratio:1/1; border-radius:10px; margin-top:50%; margin-bottom:8px;
+    background:var(--magenta); display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:700; font-size:20px; position:relative;
+    clip-path:inset(-52% 0 0 0 round 10px);
+  }
+  .avatar-block img{
+    position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+    width:108%; height:auto; max-width:none; z-index:2;
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));
+  }
+  .team-card:nth-child(3n+2) .avatar-block{background:#3d3d3d;}
+  .team-card:nth-child(4n) .avatar-block{background:#c9c9c9; color:#555;}
+  .team-card h4{font-size:12px; font-weight:700; margin-bottom:2px; letter-spacing:.1px;}
+  .team-card span{font-size:10.5px; color:var(--text-body); display:block; line-height:1.35;}
+  .team-card .tag{color:var(--magenta); font-weight:600;}
+
+  /* ============ CÉLULAS ============ */
+  .celulas-wrap{
+    display:flex; align-items:center; margin-bottom:18px;
+  }
+  .celula-col{
+    flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:14px;
+  }
+  .celula-pill{
+    background:#fff; color:var(--magenta); font-weight:800; font-size:14px;
+    padding:12px 22px; border-radius:30px; box-shadow:0 2px 10px rgba(0,0,0,.05);
+    text-align:center; white-space:nowrap;
+  }
+  .celula-card{
+    background:var(--card); border-radius:20px; box-shadow:0 2px 14px rgba(0,0,0,.05);
+    padding:26px 22px; text-align:center; width:100%; min-height:190px;
+  }
+  .celula-card h3{
+    font-size:15.5px; font-weight:700; color:var(--magenta); margin-bottom:10px;
+  }
+  .celula-card p{font-size:12.5px; color:var(--text-body); line-height:1.6; margin:0;}
+  .celula-arrow{
+    flex:0 0 auto; padding:0 12px; align-self:center; margin-top:64px;
+    color:var(--text-dark); font-size:16px;
+  }
+
+  /* ============ HERRAMIENTAS DE ACCIÓN ============ */
+  .tools-grid{display:flex; flex-direction:column; max-width:640px; margin:0 auto; position:relative;}
+  .tools-grid::before{
+    content:''; position:absolute; top:54px; bottom:54px; left:42px; width:2px;
+    background:#9a9a9a; z-index:0;
+  }
+  .tool-card{display:flex; align-items:center; gap:22px; padding:12px 0; position:relative; z-index:1;}
+  .tool-icon{
+    width:84px; height:84px; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; color:#fff; font-size:28px; flex:0 0 auto; position:relative;
+    border:6px solid #fff; box-shadow:0 4px 12px rgba(0,0,0,.1); z-index:2;
+  }
+  .tool-card:nth-child(1) .tool-icon{background:var(--magenta-deep);}
+  .tool-card:nth-child(2) .tool-icon{background:var(--magenta);}
+  .tool-card:nth-child(3) .tool-icon{background:var(--pink-soft);}
+  .tool-text{
+    flex:1 1 auto; min-width:0; background:var(--card); border-radius:30px;
+    padding:18px 26px; box-shadow:0 2px 14px rgba(0,0,0,.05);
+  }
+  .tool-text h4{font-size:14px; font-weight:800; margin-bottom:6px; text-transform:uppercase; letter-spacing:.3px; color:var(--text-dark);}
+  .tool-text p{font-size:12.5px; color:var(--text-body); line-height:1.55; margin:0;}
+
+  /* ============ GESTIÓN PRODUCTO ============ */
+  .gestion-head{text-align:center; margin-bottom:34px;}
+  .gestion-head h2{font-size:46px; font-weight:800; color:var(--magenta); margin-bottom:2px;}
+  .gestion-head .sub{font-family:'Playfair Display', serif; font-style:italic; font-weight:500; font-size:24px; color:var(--magenta); margin-bottom:16px;}
+  .gestion-desc{font-size:13.5px; color:var(--text-body); line-height:1.65; max-width:560px; margin:0 auto;}
+  .gestion-lists{
+    display:grid; grid-template-columns:1fr 1fr; column-gap:60px; row-gap:10px;
+    max-width:820px; margin:0 auto; position:relative;
+  }
+  .gestion-lists::before{
+    content:''; position:absolute; left:50%; top:4px; bottom:4px; width:1px; background:#cfccc8;
+  }
+  .gestion-lists ul{list-style:none; margin:0; padding:0;}
+  .gestion-lists li{
+    font-size:12.5px; color:var(--text-dark); padding:7px 0 7px 20px; position:relative;
+    border-bottom:1px solid #e5e3e0;
+  }
+  .gestion-lists li::before{
+    content:"•"; color:var(--magenta); position:absolute; left:0; font-size:16px; line-height:1;
+  }
+
+  /* ============ CICLO DE VIDA (timeline en serpiente) ============ */
+  .cycle-timeline{position:relative; padding:6px 4px 0 4px; max-width:640px; margin:0 auto; overflow:visible;}
+  .cycle-row{display:flex; justify-content:space-between; position:relative; min-height:150px;}
+  .cycle-row::before{
+    content:''; position:absolute; top:19px; left:var(--line-left, 19px); right:var(--line-right, 19px);
+    height:2px; background:var(--pink-soft); z-index:0;
+  }
+  .cycle-row-bottom{flex-direction:row-reverse; margin-top:40px;}
+  .cycle-node{position:relative; z-index:1; flex:0 0 22%; display:flex; flex-direction:column; align-items:flex-start;}
+  .cycle-circle{
+    width:38px; height:38px; border-radius:50%; background:var(--magenta-deep); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12.5px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12); flex:0 0 auto;
+  }
+  .cycle-node::after{
+    content:''; position:absolute; top:38px; left:18px; width:0; height:16px; z-index:0;
+    border-left:1.5px dotted var(--magenta);
+  }
+  .cycle-content{margin-top:32px; max-width:170px; position:relative; z-index:1;}
+  .cycle-content h5{font-size:11.5px; font-weight:800; color:var(--magenta-deep); margin-bottom:5px;}
+  .cycle-content p{font-size:10.5px; color:var(--text-body); line-height:1.5; margin:0;}
+  .cycle-loop{
+    position:absolute; left:19px; top:19px; height:190px; width:240px;
+    border:2px solid var(--pink-soft); border-left:none; border-radius:0 240px 240px 0; z-index:0;
+  }
+
+  /* ============ LÍNEAS DE NEGOCIO ============ */
+  .line-search-row{display:flex; justify-content:flex-end; margin-bottom:14px; padding-right:46px;}
+  .line-search{
+    display:flex; align-items:center; background:#fff; border-radius:30px;
+    box-shadow:0 2px 10px rgba(0,0,0,.04); width:38px; height:38px; overflow:hidden;
+    transition:width .3s ease;
+  }
+  .line-search.active{width:220px;}
+  .line-search-icon{
+    width:38px; height:38px; border-radius:50%; border:none; background:#fff; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center; color:var(--magenta);
+    font-size:13px; cursor:pointer;
+  }
+  .line-search input{
+    border:none; outline:none; background:transparent; width:0; opacity:0; padding:0;
+    font-size:12.5px; font-family:'Manrope', sans-serif; color:var(--text-dark);
+    transition:opacity .2s ease .1s;
+  }
+  .line-search.active input{width:170px; opacity:1; padding-right:14px;}
+  .line-search input::placeholder{color:var(--text-body);}
+  .line-carousel{display:flex; align-items:center; gap:10px;}
+  .line-carousel .nav-arrow{flex:0 0 auto;}
+  .line-track{
+    display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory;
+    scroll-behavior:smooth; padding:4px; flex:1 1 auto; min-width:0;
+    scrollbar-width:none; -ms-overflow-style:none;
+  }
+  .line-track::-webkit-scrollbar{display:none;}
+  .line-card{
+    scroll-snap-align:start; flex:0 0 calc((100% - 3*20px)/4); perspective:1200px;
+  }
+  .line-card-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform .6s; transform-style:preserve-3d;
+  }
+  .line-card:hover .line-card-inner{transform:rotateY(180deg);}
+  .line-card-front, .line-card-back{
+    border-radius:14px; box-shadow:0 2px 14px rgba(0,0,0,.05); backface-visibility:hidden;
+  }
+  .line-card-front{position:relative; height:100%; background:var(--card);}
+  .line-card-back{
+    position:absolute; inset:0; transform:rotateY(180deg); background:none; box-shadow:none;
+    display:flex; flex-direction:row; align-items:center; justify-content:center;
+    gap:16px; padding:20px; overflow:hidden;
+  }
+  .line-body{padding:16px 18px 18px;}
+  .line-body h4{font-size:14.5px; font-weight:700; color:var(--magenta-deep); margin-bottom:2px;}
+  .line-body p{font-size:11.5px; color:var(--text-body); line-height:1.5; margin:0;}
+  .line-avatar-mask{
+    width:64px; aspect-ratio:1/1; border-radius:10px; background:var(--magenta);
+    position:relative; flex:0 0 auto; clip-path:inset(-50% 0 0 0 round 10px);
+  }
+  .line-avatar-mask img{
+    position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+    width:112%; height:auto; max-width:none;
+  }
+  .line-avatar-mask.line-back-initials{
+    display:flex; align-items:center; justify-content:center; clip-path:none;
+    color:#fff; font-weight:800; font-size:17px;
+  }
+  .line-back-info{display:flex; flex-direction:column; gap:5px; min-width:0;}
+  .line-back-category{color:var(--magenta-deep); font-size:11px; font-weight:700; letter-spacing:.2px;}
+  .line-back-name{color:var(--text-dark); font-size:14px; font-weight:800;}
+
+  /* ============ PROYECTOS + MAESTRO ============ */
+  .split-two{display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:40px;}
+  .info-card{
+    background:var(--card); border-radius:16px; box-shadow:0 2px 14px rgba(0,0,0,.05);
+    padding:20px 26px 26px; position:relative; overflow:visible;
+  }
+  .info-person{
+    display:flex; align-items:center; gap:16px; margin-bottom:24px; position:relative; z-index:2;
+  }
+  .info-avatar-mask{
+    width:92px; aspect-ratio:1/1; border-radius:12px; background:var(--magenta);
+    position:relative; flex:0 0 auto; overflow:visible; clip-path:inset(-50% 0 0 0 round 12px);
+  }
+  .info-avatar-mask img{
+    position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+    width:112%; height:auto; max-width:none;
+  }
+  .info-person-name{font-size:13px; font-weight:700; color:var(--magenta-deep);}
+  .info-content{}
+  .info-card h3{font-size:18px; font-weight:700; color:var(--magenta-deep); margin-bottom:20px;}
+  .info-card p{font-size:12.5px; color:var(--text-body); line-height:1.6; margin:0 0 30px;}
+  .info-card ul{
+    list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr;
+    grid-template-rows:repeat(3, auto); grid-auto-flow:column; column-gap:20px;
+  }
+  .info-card li{
+    font-size:12.5px; padding:8px 0; border-bottom:1px dashed #e0dedb; color:var(--text-dark); display:flex; align-items:center; gap:9px;
+  }
+  .info-card li i{color:var(--magenta); font-size:10px; width:14px;}
+  .info-file-link{
+    display:inline-flex; align-items:center; gap:8px; color:var(--magenta); font-weight:700;
+    font-size:12.5px;
+  }
+
+
+  /* ============ CIERRE ============ */
+  .closing-slide{text-align:center;}
+  .closing-slide p{
+    font-size:clamp(20px,2.6vw,30px); color:var(--magenta); font-weight:500; max-width:820px; margin:0 auto; line-height:1.5;
+  }
+  .closing-slide p b{font-weight:800;}
+  .closing-mark{
+    width:60px; height:2px; background:var(--magenta); margin:28px auto 0;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media(max-width:900px){
+    :root{--header-h:60px; --nav-h:56px;}
+    header{padding:0 18px;}
+    .page-title{display:none;}
+    .top-menu{gap:14px;}
+    .top-menu a{font-size:11.5px;}
+    .slide{padding:16px 20px;}
+    .team-card{flex-basis:calc((100% - 2*14px)/3);}
+    .celulas-wrap{flex-direction:column; gap:14px;}
+    .celula-arrow{margin-top:0; transform:rotate(90deg);}
+    .tool-icon{width:64px; height:64px; font-size:22px;}
+    .tool-text{padding:14px 18px;}
+    .tools-grid::before{top:44px; bottom:44px; left:32px;}
+    .gestion-lists{grid-template-columns:1fr; row-gap:4px;}
+    .gestion-lists::before{display:none;}
+    .cycle-timeline{padding:6px 4px 0;}
+    .cycle-row, .cycle-row-bottom{flex-direction:column; gap:24px; min-height:auto; margin-top:24px;}
+    .cycle-row::before, .cycle-loop{display:none;}
+    .cycle-content{max-width:100%;}
+    .line-card{flex-basis:calc((100% - 2*20px)/3);}
+    .split-two{grid-template-columns:1fr;}
+    .slide-counter{display:none;}
+  }
+  @media(max-width:560px){
+    .team-card{flex-basis:calc((100% - 14px)/2);}
+    .line-card{flex-basis:calc((100% - 20px)/2);}
+    .hero-slide h1{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER (fixed) ===================== -->
+<header>
+  <div class="brand">
+    <img class="logo" src="Logo Comfama/Logo.webp" alt="Comfama">
+    <div class="divider"></div>
+    <div class="page-title">Equipo <span>Producto Empresas</span></div>
+  </div>
+  <nav class="top-menu">
+    <a href="general/general.html" class="active">General</a>
+    <a href="celula-1/celula-1.html">Célula 1</a>
+    <a href="celula-2/celula-2.html">Célula 2</a>
+    <a href="celula-3/celula-3.html">Célula 3</a>
+  </nav>
+  <a class="pill-btn" href="https://www.comfama.com/empresas/" target="_blank" rel="noopener">Negocio Empresas</a>
+</header>
+
+<!-- ===================== SLIDES ===================== -->
+<div class="slides">
+
+  <!-- SLIDE 1 — PORTADA / PROPÓSITO -->
+  <div class="slide active">
+    <div class="slide-inner hero-slide">
+      <h1>Equipo Producto Empresas</h1>
+      <div class="purpose-title">El norte que nos mueve</div>
+      <p class="purpose-text">Nuestro propósito es hacer posible la estrategia de Comfama en el ecosistema empresarial, materializándola en una oferta de productos y servicios útil, efectiva, deseable y eficiente.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 — NUESTRO EQUIPO -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <div class="eyebrow" style="font-size:40px; font-family:inherit; font-style:normal; font-weight:800; letter-spacing:-.6px;">Producto Empresas</div>
+        <h2 style="font-size:30px; font-family:'Playfair Display', serif; font-style:italic; font-weight:500; letter-spacing:normal;">Nuestro Equipo</h2>
+      </div>
+      <div class="team-carousel">
+        <button class="nav-arrow" id="teamPrevBtn" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="team-track" id="teamTrack">
+          <div class="team-card"><div class="avatar-block"><img src="Fotos Integrantes/Claudia Montoya.png" alt="Claudia Montoya"></div><h4>Claudia Montoya</h4><span>Profesional de Producto</span></div>
+          <div class="team-card"><div class="avatar-block"><img src="Fotos Integrantes/Cristian Chaves.png" alt="Cristian Chaves"></div><h4>Cristian Chaves</h4><span>Profesional de Producto</span></div>
+          <div class="team-card"><div class="avatar-block"><img src="Fotos Integrantes/Diego Echeverry.png" alt="Diego Echeverry"></div><h4>Diego Echeverry</h4><span>Profesional de Producto</span></div>
+          <div class="team-card"><div class="avatar-block"><img src="Fotos Integrantes/Mariana Gonzales.png" alt="Mariana Gonzales"></div><h4>Mariana Gonzales</h4><span>Auxiliar Operativo</span></div>
+          <div class="team-card"><div class="avatar-block"><img src="Fotos Integrantes/Caterin Castrillon.png" alt="Caterin Castrillón"></div><h4>Caterin Castrillón</h4><span>Profesional de Producto</span></div>
+          <div class="team-card"><div class="avatar-block"><img src="Fotos Integrantes/Maria Adelaida Gallo.png" alt="Maria Adelaida Gallo"></div><h4>Maria Adelaida Gallo</h4><span>Profesional de Producto</span></div>
+          <div class="team-card"><div class="avatar-block"><img src="Fotos Integrantes/Juan Velasquez.png" alt="Juan Velásquez"></div><h4>Juan Velásquez</h4><span>Aprendiz Productivo</span></div>
+          <div class="team-card"><div class="avatar-block"><img src="Fotos Integrantes/Maria Clara Gomez.png" alt="Maria Clara Gómez"></div><h4>Maria Clara Gómez</h4><span>Aprendiz Productivo</span></div>
+          <div class="team-card"><div class="avatar-block"><img src="Fotos Integrantes/Estefania Osorio.png" alt="Estefania Osorio"></div><h4>Estefania Osorio</h4><span>Profesional de Producto <br><em>(En licencia)</em></span></div>
+          <div class="team-card"><div class="avatar-block"><img src="Fotos Integrantes/Lina Buritica.png" alt="Lina Buriticá"></div><h4>Lina Buriticá</h4><span>Profesional de Producto <br><em>(En pasantía)</em></span></div>
+        </div>
+        <button class="nav-arrow" id="teamNextBtn" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — CÉLULAS -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="slide-head" style="margin-bottom:64px;">
+        <div class="eyebrow" style="font-size:40px; font-family:inherit; font-style:normal; font-weight:800; letter-spacing:-.6px;">Conoce nuestras</div>
+        <h2 style="font-size:30px; font-family:'Playfair Display', serif; font-style:italic; font-weight:500; letter-spacing:normal;">células de trabajo</h2>
+      </div>
+      <div class="celulas-wrap">
+        <div class="celula-col">
+          <div class="celula-pill">Célula 1</div>
+          <div class="celula-card">
+            <h3>Sostenimiento y Optimización</h3>
+            <p>Se encarga de asegurar la articulación permanente con los Negocios Capacidad, garantizando que la información del portafolio se mantenga actualizada, coherente y alineada con las necesidades del mercado y de la fuerza comercial.</p>
+          </div>
+        </div>
+        <div class="celula-arrow"><i class="fa-solid fa-left-right"></i></div>
+        <div class="celula-col">
+          <div class="celula-pill">Célula 2</div>
+          <div class="celula-card">
+            <h3>Proyectos</h3>
+            <p>Es la responsable de la consolidación, articulación y seguimiento de los proyectos estratégicos del equipo, garantizando alineación con las iniciativas transversales de la Caja y con las prioridades del Negocio Empresas, tales como: Visor Portafolio, POA.</p>
+          </div>
+        </div>
+        <div class="celula-arrow"><i class="fa-solid fa-left-right"></i></div>
+        <div class="celula-col">
+          <div class="celula-pill">Célula 3</div>
+          <div class="celula-card">
+            <h3>Conexión y Movilización</h3>
+            <p>Fortalece el relacionamiento con los segmentos comerciales y Mercadeo, además articula y coordina los eventos estratégicos del Negocio Empresas, como Vive Portafolio y Conexión Magenta, potenciando la apropiación y la venta consultiva.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 — HERRAMIENTAS DE ACCIÓN -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <div class="eyebrow" style="font-size:40px; font-family:inherit; font-style:normal; font-weight:800; letter-spacing:-.6px;">Nuestras herramientas</div>
+        <h2 style="font-size:30px; font-family:'Playfair Display', serif; font-style:italic; font-weight:500; letter-spacing:normal;">de Acción</h2>
+      </div>
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-icon"><i class="fa-solid fa-comment-dots"></i></div>
+          <div class="tool-text">
+            <h4>Comunicación</h4>
+            <p>Canales que informan y mantienen actualizados a nuestros destinatarios: Buzón, Herramienta Portafolio, otras iniciativas.</p>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="tool-text">
+            <h4>Educación</h4>
+            <p>Herramientas que generan conocimiento y fomentan el aprendizaje: CAI y Hacky, orientadas al conocimiento y la venta.</p>
+          </div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon"><i class="fa-solid fa-volume-high"></i></div>
+          <div class="tool-text">
+            <h4>Promoción</h4>
+            <p>Estrategias que impulsan la visibilidad, segmentación y expansión a través de Mercadeo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 — GESTIÓN DE PRODUCTO -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="gestion-head">
+        <h2>Gestión</h2>
+        <div class="sub">de producto</div>
+        <p class="gestion-desc">Para desarrollar un producto contamos con un proceso que se alinea a la estrategia y necesidades empresariales del mercado.</p>
+      </div>
+      <div class="gestion-lists">
+        <ul>
+          <li>Analizar necesidades y oportunidades</li>
+          <li>Diseño de producto empresarial</li>
+          <li>Productos para la venta</li>
+          <li>Realizar seguimiento y evaluación</li>
+          <li>Modificación del producto en caso de que lo requiera</li>
+        </ul>
+        <ul>
+          <li>Estrategias de marketing para mover el producto</li>
+          <li>Gestión de tarifas empresariales</li>
+          <li>Análisis de datos de venta del producto y del mercado</li>
+          <li>En caso de baja rotación, dar de baja en el sistema</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 — CICLO DE VIDA DEL PRODUCTO -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <div class="eyebrow" style="font-size:40px; font-family:inherit; font-style:normal; font-weight:800; letter-spacing:-.6px;">Ciclo de Vida</div>
+        <h2 style="font-size:30px; font-family:'Playfair Display', serif; font-style:italic; font-weight:500; letter-spacing:normal;">del Producto</h2>
+      </div>
+      <div class="cycle-timeline">
+        <div class="cycle-loop"></div>
+        <div class="cycle-row cycle-row-top">
+          <div class="cycle-node">
+            <div class="cycle-circle" id="cycleCircle1">01</div>
+            <div class="cycle-content"><h5>Identificación de necesidades</h5><p>Fuentes: empresas, asesores, mesas de trabajo, tendencias, estrategia y corporativo. Entregable: brief de necesidades.</p></div>
+          </div>
+          <div class="cycle-node">
+            <div class="cycle-circle">02</div>
+            <div class="cycle-content"><h5>Diseño y conceptualización</h5><p>Propuesta de valor por parte del negocio capacidad. Definición de públicos, pricing y diferenciadores.</p></div>
+          </div>
+          <div class="cycle-node">
+            <div class="cycle-circle">03</div>
+            <div class="cycle-content"><h5>Validación interna</h5><p>Foro Esponsor equipo Producto. Entregable: ficha técnica inicial con descripción del producto.</p></div>
+          </div>
+          <div class="cycle-node">
+            <div class="cycle-circle" id="cycleCircle4">04</div>
+            <div class="cycle-content"><h5>Alineación operativa</h5><p>Con operaciones, mercadeo y negocios capacidad. Entregable: versión final del flujo de operaciones.</p></div>
+          </div>
+        </div>
+        <div class="cycle-row cycle-row-bottom">
+          <div class="cycle-node">
+            <div class="cycle-circle" id="cycleCircle5">05</div>
+            <div class="cycle-content"><h5>Costeo y codificación</h5><p>Tarifas, condiciones comerciales y códigos en sistema. Entregable: producto listo para comercializar.</p></div>
+          </div>
+          <div class="cycle-node">
+            <div class="cycle-circle">06</div>
+            <div class="cycle-content"><h5>Lanzamiento y habilitación</h5><p>Célula 3 entrega la información del producto. Entregable: kit de comercialización.</p></div>
+          </div>
+          <div class="cycle-node">
+            <div class="cycle-circle">07</div>
+            <div class="cycle-content"><h5>Monitoreo y desempeño</h5><p>Seguimiento a ventas, satisfacción y adopción. Entregable: tableros de control y reportes periódicos.</p></div>
+          </div>
+          <div class="cycle-node">
+            <div class="cycle-circle" id="cycleCircle8">08</div>
+            <div class="cycle-content"><h5>Retroalimentación y decisiones</h5><p>Evaluar si el producto sigue, se repotencia o se retira. Entregable: informe de decisiones estratégicas.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var timeline = document.querySelector('.cycle-timeline');
+    var loop = document.querySelector('.cycle-loop');
+    var rowTop = document.querySelector('.cycle-row-top');
+    var rowBottom = document.querySelector('.cycle-row-bottom');
+    var c1 = document.getElementById('cycleCircle1');
+    var c4 = document.getElementById('cycleCircle4');
+    var c5 = document.getElementById('cycleCircle5');
+    var c8 = document.getElementById('cycleCircle8');
+    if (!timeline || !loop || !rowTop || !rowBottom || !c1 || !c4 || !c5 || !c8) return;
+
+    var slideInner = timeline.closest('.slide-inner');
+
+    function getScale(el){
+      if (!el) return 1;
+      var tr = window.getComputedStyle(el).transform;
+      if (!tr || tr === 'none') return 1;
+      var m = tr.match(/matrix\(([^)]+)\)/);
+      if (!m) return 1;
+      var a = parseFloat(m[1].split(',')[0]);
+      return a || 1;
+    }
+    function centerX(el, refRect, scale){
+      var r = el.getBoundingClientRect();
+      return (r.left + r.width/2 - refRect.left) / scale;
+    }
+    function centerY(el, refRect, scale){
+      var r = el.getBoundingClientRect();
+      return (r.top + r.height/2 - refRect.top) / scale;
+    }
+    function reposition(){
+      var scale = getScale(slideInner);
+      var rt = timeline.getBoundingClientRect();
+      var rTop = rowTop.getBoundingClientRect();
+      var rBottom = rowBottom.getBoundingClientRect();
+
+      // horizontal line endpoints for each row, based on the real circle positions
+      var x1 = centerX(c1, rTop, scale);
+      var x4 = centerX(c4, rTop, scale);
+      rowTop.style.setProperty('--line-left', x1 + 'px');
+      rowTop.style.setProperty('--line-right', (rTop.width/scale - x4) + 'px');
+
+      var x5 = centerX(c5, rBottom, scale);
+      var x8 = centerX(c8, rBottom, scale);
+      rowBottom.style.setProperty('--line-left', x8 + 'px');
+      rowBottom.style.setProperty('--line-right', (rBottom.width/scale - x5) + 'px');
+
+      // vertical loop connecting circle 4 (top row) to circle 5 (bottom row)
+      var y4 = centerY(c4, rt, scale);
+      var y5 = centerY(c5, rt, scale);
+      var xLoop = centerX(c4, rt, scale);
+      loop.style.top = y4 + 'px';
+      loop.style.height = Math.max(0, y5 - y4) + 'px';
+      loop.style.left = xLoop + 'px';
+    }
+    window.addEventListener('load', reposition);
+    window.addEventListener('resize', reposition);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposition);
+    setTimeout(reposition, 350);
+    setTimeout(reposition, 800);
+    reposition();
+  })();
+  </script>
+
+  <!-- SLIDE 7 — PORTAFOLIO DE EMPRESAS -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="slide-head">
+        <div class="eyebrow" style="font-size:40px; font-family:inherit; font-style:normal; font-weight:800; letter-spacing:-.6px;">Somos un latido</div>
+        <h2 style="font-size:30px; font-family:'Playfair Display', serif; font-style:italic; font-weight:500; letter-spacing:normal;">Portafolio para Empresas</h2>
+      </div>
+      <div class="line-search-row">
+        <div class="line-search" id="lineSearchBox">
+          <button class="line-search-icon" id="lineSearchToggle" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+          <input type="text" id="lineSearchInput" placeholder="Salud, Parques...">
+        </div>
+      </div>
+      <div class="line-carousel">
+        <button class="nav-arrow" id="linePrevBtn1" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="line-track" id="lineTrack1">
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Salud y Bienestar</h4>
+                <p>Soluciones que promueven entornos laborales sanos, seguros y productivos, acompañando el cumplimiento en SST.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Estefania Osorio.png" alt="Estefania Osorio"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Salud y Bienestar</span>
+                <span class="line-back-name">Estefania Osorio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Cultura</h4>
+                <p>A través del arte, la lectura y la cultura, fortalecemos las relaciones laborales y abordamos temas clave en las empresas.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Cristian Chaves.png" alt="Cristian Chaves"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Cultura</span>
+                <span class="line-back-name">Cristian Chaves</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Parques y Recreación</h4>
+                <p>Experiencias de bienestar mediante el ocio, el juego, el movimiento y el viaje, promoviendo hábitos saludables.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Claudia Montoya.png" alt="Claudia Montoya"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Parques y Recreación</span>
+                <span class="line-back-name">Claudia Montoya</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Viaje con Propósito</h4>
+                <p>Experiencias que conectan a las personas con su propósito, a través del bienestar, el entretenimiento y el aprendizaje.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Cristian Chaves.png" alt="Cristian Chaves"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Viaje con Propósito</span>
+                <span class="line-back-name">Cristian Chaves</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Ley de Emprendimiento</h4>
+                <p>Permite usar recursos del FOSFEC para financiar programas que impulsen la productividad de las empresas afiliadas.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Cristian Chaves.png" alt="Cristian Chaves"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Ley de Emprendimiento</span>
+                <span class="line-back-name">Cristian Chaves</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Centro de Aprendizaje Empresarial</h4>
+                <p>Unidad de negocio enfocada en el diseño y gestión de soluciones educativas para empresas y sus grupos de interés.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Cristian Chaves.png" alt="Cristian Chaves"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Centro de Aprendizaje Empresarial</span>
+                <span class="line-back-name">Cristian Chaves</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Servicios Financieros</h4>
+                <p>Acompañamos a personas, familias y empresas a conectar con sus propósitos financieros y lograr bienestar financiero.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Diego Echeverry.png" alt="Diego Echeverry"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Servicios Financieros</span>
+                <span class="line-back-name">Diego Echeverry</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Educación para la Vida</h4>
+                <p>Experiencias de aprendizaje que promueven hábitos y desarrollan capacidades para el cuidado personal, social y del entorno.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Diego Echeverry.png" alt="Diego Echeverry"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Educación para la Vida</span>
+                <span class="line-back-name">Diego Echeverry</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Empleo</h4>
+                <p>Aliado de las empresas en la formación, atracción y selección de talento, conectando la oferta y la demanda laboral.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Estefania Osorio.png" alt="Estefania Osorio"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Empleo</span>
+                <span class="line-back-name">Estefania Osorio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Hábitat</h4>
+                <p>Promueve una nueva mirada sobre la vivienda y el bienestar en el hogar, impulsando un cambio cultural desde la familia.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Estefania Osorio.png" alt="Estefania Osorio"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Hábitat</span>
+                <span class="line-back-name">Estefania Osorio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Ciencias del Comportamiento</h4>
+                <p>Estudian la condición humana y la brecha entre lo que pensamos y hacemos, desde un enfoque ético.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Estefania Osorio.png" alt="Estefania Osorio"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Ciencias del Comportamiento</span>
+                <span class="line-back-name">Estefania Osorio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="line-card">
+          <div class="line-card-inner">
+            <div class="line-card-front">
+              <div class="line-body">
+                <h4>Agroparque Biosuroeste</h4>
+                <p>Parque vivo de 600 hectáreas en los Andes Tropicales. Turismo de naturaleza, senderismo y aprendizaje en campo.</p>
+              </div>
+            </div>
+            <div class="line-card-back">
+              <div class="line-avatar-mask"><img src="Fotos Integrantes/Estefania Osorio.png" alt="Estefania Osorio"></div>
+              <div class="line-back-info">
+                <span class="line-back-category">Agroparque Biosuroeste</span>
+                <span class="line-back-name">Estefania Osorio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <button class="nav-arrow" id="lineNextBtn1" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9 — PROYECTOS Y SOPORTE -->
+  <div class="slide">
+    <div class="slide-inner">
+      <div class="split-two">
+        <div class="info-card" id="projectsCard">
+          <div class="info-person">
+            <div class="info-avatar-mask"><img src="Fotos Integrantes/Caterin Castrillon.png" alt="Caterin Castrillón"></div>
+            <span class="info-person-name">Caterin Castrillón</span>
+          </div>
+          <div class="info-content">
+            <h3>Proyectos Actuales</h3>
+            <p>Trabajamos constantemente en la creación de herramientas y estrategias que nos permitan ser más eficientes y oportunos, generando valor.</p>
+            <ul id="projectsList">
+              <li><i class="fa-solid fa-caret-right"></i>Nueva Herramienta de portafolio empresarial</li>
+              <li><i class="fa-solid fa-caret-right"></i>ALMA</li>
+              <li><i class="fa-solid fa-caret-right"></i>Portafolio 2.0</li>
+              <li><i class="fa-solid fa-caret-right"></i>Transformación de sedes</li>
+              <li><i class="fa-solid fa-caret-right"></i>Agentes de portafolio con IA – LIA</li>
+              <li><i class="fa-solid fa-caret-right"></i>Smart pricing</li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-card" id="masterCard">
+          <div class="info-person">
+            <div class="info-avatar-mask"><img src="Fotos Integrantes/Mariana Gonzales.png" alt="Mariana Gonzalez"></div>
+            <span class="info-person-name">Mariana Gonzalez</span>
+          </div>
+          <div class="info-content">
+            <h3>Maestro Portafolio</h3>
+            <p>Brinda soporte clave al equipo mediante la gestión del Maestro del Portafolio, la administración del buzón de contenidos y la actualización de tarifas en la herramienta, asegurando información confiable, oportuna y unificada para todos los equipos.</p>
+            <a class="info-file-link" id="masterFileLink" href="#"><i class="fa-solid fa-arrow-right"></i>Abrir archivo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 11 — CIERRE -->
+  <div class="slide">
+    <div class="slide-inner closing-slide">
+      <p>Sigamos consolidando el camino que nos permite <b>crecer, conectar y crear</b> valor para las empresas.</p>
+      <div class="closing-mark"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== BOTTOM NAV ===================== -->
+<div class="bottom-nav">
+  <button class="nav-arrow" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-arrow" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+  <span class="slide-counter" id="slideCounter">01 / 11</span>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const counter = document.getElementById('slideCounter');
+  let current = 0;
+  const total = slides.length;
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => showSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+  const dots = document.querySelectorAll('.dot');
+
+  function showSlide(idx){
+    if(idx < 0 || idx > total - 1) return;
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    counter.textContent = String(current + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === total - 1;
+  }
+
+  prevBtn.addEventListener('click', () => showSlide(current - 1));
+  nextBtn.addEventListener('click', () => showSlide(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); showSlide(current + 1); }
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); showSlide(current - 1); }
+    if(e.key === 'Home'){ showSlide(0); }
+    if(e.key === 'End'){ showSlide(total - 1); }
+  });
+
+  let wheelLock = false;
+  document.querySelector('.slides').addEventListener('wheel', (e) => {
+    if(wheelLock) return;
+    if(Math.abs(e.deltaY) < 12) return;
+    wheelLock = true;
+    if(e.deltaY > 0){ showSlide(current + 1); } else { showSlide(current - 1); }
+    setTimeout(() => wheelLock = false, 550);
+  }, { passive:true });
+
+  let touchStartY = 0;
+  document.querySelector('.slides').addEventListener('touchstart', (e) => {
+    touchStartY = e.touches[0].clientY;
+  }, { passive:true });
+  document.querySelector('.slides').addEventListener('touchend', (e) => {
+    const diff = touchStartY - e.changedTouches[0].clientY;
+    if(Math.abs(diff) > 60){
+      if(diff > 0){ showSlide(current + 1); } else { showSlide(current - 1); }
+    }
+  }, { passive:true });
+
+  /* ===== AUTO-FIT: zoom out only the slides whose content is taller/wider than the available space ===== */
+  function fitAllSlides(){
+    slides.forEach(slideEl => {
+      const inner = slideEl.querySelector('.slide-inner');
+      if(!inner) return;
+      inner.style.transform = 'none'; // reset before measuring natural size
+      const cs = getComputedStyle(slideEl);
+      const padTop = parseFloat(cs.paddingTop) || 0;
+      const padBottom = parseFloat(cs.paddingBottom) || 0;
+      const padLeft = parseFloat(cs.paddingLeft) || 0;
+      const padRight = parseFloat(cs.paddingRight) || 0;
+      const availableHeight = slideEl.clientHeight - padTop - padBottom;
+      const availableWidth = slideEl.clientWidth - padLeft - padRight;
+      const naturalHeight = inner.scrollHeight;
+      const naturalWidth = inner.scrollWidth;
+      let scale = Math.min(1, availableHeight / naturalHeight, availableWidth / naturalWidth);
+      scale = Math.max(scale, 0.4); // safety floor so text never becomes unreadably tiny
+      scale = Math.round(scale * 1000) / 1000;
+      inner.style.transform = scale < 0.999 ? `scale(${scale})` : 'none';
+    });
+  }
+
+  function debounce(fn, wait){
+    let t;
+    return function(...args){
+      clearTimeout(t);
+      t = setTimeout(() => fn.apply(this, args), wait);
+    };
+  }
+
+  let revealed = false;
+  function revealSlides(){
+    fitAllSlides();
+    if (!revealed) {
+      document.querySelector('.slides').style.visibility = 'visible';
+      revealed = true;
+    }
+  }
+
+  window.addEventListener('load', revealSlides);
+  window.addEventListener('resize', debounce(fitAllSlides, 150));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(revealSlides);
+  }
+  setTimeout(revealSlides, 350); // extra safety net in case icon fonts load late
+  setTimeout(revealSlides, 900); // final fallback so slides never stay hidden
+
+  showSlide(0);
+  revealSlides();
+
+  /* ===== TEAM CAROUSEL ===== */
+  const teamTrack = document.getElementById('teamTrack');
+  const teamPrevBtn = document.getElementById('teamPrevBtn');
+  const teamNextBtn = document.getElementById('teamNextBtn');
+  if (teamTrack && teamPrevBtn && teamNextBtn) {
+    const teamStep = () => {
+      const card = teamTrack.querySelector('.team-card');
+      if (!card) return teamTrack.clientWidth;
+      const gap = parseFloat(getComputedStyle(teamTrack).columnGap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    };
+    teamPrevBtn.addEventListener('click', () => teamTrack.scrollBy({ left: -teamStep(), behavior: 'smooth' }));
+    teamNextBtn.addEventListener('click', () => teamTrack.scrollBy({ left: teamStep(), behavior: 'smooth' }));
+    teamTrack.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+  }
+
+  /* ===== LÍNEAS DE NEGOCIO CAROUSELS ===== */
+  function setupCarousel(trackId, prevId, nextId, cardSelector){
+    const track = document.getElementById(trackId);
+    const prevBtn = document.getElementById(prevId);
+    const nextBtn = document.getElementById(nextId);
+    if (!track || !prevBtn || !nextBtn) return;
+    const step = () => {
+      const card = track.querySelector(cardSelector);
+      if (!card) return track.clientWidth;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    };
+    prevBtn.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    nextBtn.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    track.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+  }
+  setupCarousel('lineTrack1', 'linePrevBtn1', 'lineNextBtn1', '.line-card');
+
+  /* ===== BUSCADOR DE PORTAFOLIO ===== */
+  const lineSearchInput = document.getElementById('lineSearchInput');
+  const lineSearchBox = document.getElementById('lineSearchBox');
+  const lineSearchToggle = document.getElementById('lineSearchToggle');
+  if (lineSearchInput) {
+    lineSearchInput.addEventListener('input', () => {
+      const term = lineSearchInput.value.trim().toLowerCase();
+      document.querySelectorAll('#lineTrack1 .line-card').forEach((card) => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = term === '' || text.includes(term) ? '' : 'none';
+      });
+    });
+  }
+  if (lineSearchToggle && lineSearchBox && lineSearchInput) {
+    lineSearchToggle.addEventListener('click', () => {
+      lineSearchBox.classList.add('active');
+      lineSearchInput.focus();
+    });
+    lineSearchInput.addEventListener('blur', () => {
+      if (!lineSearchInput.value.trim()) lineSearchBox.classList.remove('active');
+    });
+  }
+
+</script>
+
+</body>
+</html>
