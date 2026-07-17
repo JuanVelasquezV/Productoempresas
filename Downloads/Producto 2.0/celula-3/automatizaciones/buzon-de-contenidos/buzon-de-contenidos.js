@@ -27,6 +27,7 @@ function formatDate(value){
 }
 
 function renderItems(){
+  if (!buzonList || !buzonCount || !buzonEmpty) return;
   buzonList.querySelectorAll('.buzon-item').forEach((el) => el.remove());
   buzonCount.textContent = `(${items.length})`;
   buzonEmpty.style.display = items.length ? 'none' : 'block';
@@ -68,7 +69,7 @@ if (buzonForm) {
     buzonForm.reset();
   });
 
-  buzonList.addEventListener('click', (e) => {
+  if (buzonList) buzonList.addEventListener('click', (e) => {
     const btn = e.target.closest('.buzon-item-remove');
     if (!btn) return;
     const index = Number(btn.dataset.index);
@@ -77,7 +78,7 @@ if (buzonForm) {
     renderItems();
   });
 
-  buzonCopyBtn.addEventListener('click', async () => {
+  if (buzonCopyBtn) buzonCopyBtn.addEventListener('click', async () => {
     if (!items.length) return;
     const text = items.map((item) => {
       const meta = [item.categoria, formatDate(item.fecha)].filter(Boolean).join(' · ');

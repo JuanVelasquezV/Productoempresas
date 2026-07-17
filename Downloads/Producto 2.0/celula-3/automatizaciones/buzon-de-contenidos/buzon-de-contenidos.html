@@ -30,47 +30,21 @@
 
 <main class="buzon-page">
   <div class="buzon-content">
-    <a class="buzon-back" href="../automatizaciones.html"><i class="fa-solid fa-arrow-left"></i> Volver</a>
-
-    <div class="buzon-head">
-      <div class="eyebrow">Automatizaciones</div>
-      <h1>Buzón de contenidos</h1>
-      <p>Gestionar tu Buzón de Contenidos es muy fácil: agrega los datos de cada contenido y revisa el buzón listo para copiar y compartir.</p>
-    </div>
-
     <div class="buzon-layout">
-      <form class="buzon-form" id="buzonForm">
-        <div class="buzon-field">
-          <label for="contenidoNombre">Nombre del contenido</label>
-          <input type="text" id="contenidoNombre" placeholder="Ej: Feria de bienestar laboral" required>
-        </div>
-        <div class="buzon-field">
-          <label for="contenidoCategoria">Categoría</label>
-          <input type="text" id="contenidoCategoria" placeholder="Ej: Salud y Bienestar" required>
-        </div>
-        <div class="buzon-field">
-          <label for="contenidoFecha">Fecha</label>
-          <input type="date" id="contenidoFecha">
-        </div>
-        <div class="buzon-field buzon-field-full">
-          <label for="contenidoDescripcion">Descripción</label>
-          <textarea id="contenidoDescripcion" rows="3" placeholder="Breve descripción del contenido"></textarea>
-        </div>
-        <div class="buzon-field buzon-field-full">
-          <label for="contenidoEnlace">Enlace (opcional)</label>
-          <input type="url" id="contenidoEnlace" placeholder="https://...">
-        </div>
-        <button type="submit" class="buzon-submit"><i class="fa-solid fa-plus"></i> Agregar al buzón</button>
-      </form>
+      <div class="buzon-info">
+        <div class="eyebrow">Automatizaciones</div>
+        <h1><span class="line-deep">Buzón de</span><br><span class="line-bright">contenidos</span></h1>
+        <p><strong>Gestionar tu Buzón de Contenidos es muy fácil:</strong> agrega los datos de cada contenido y revisa el buzón listo para copiar y compartir.</p>
 
-      <div class="buzon-list-wrap">
-        <div class="buzon-list-head">
-          <h3>Buzón <span id="buzonCount">(0)</span></h3>
-          <button type="button" class="buzon-copy" id="buzonCopyBtn"><i class="fa-solid fa-copy"></i> Copiar</button>
+        <div class="buzon-steps-label">PASOS A SEGUIR</div>
+        <div class="buzon-steps-row">
+          <button type="button" class="buzon-step-trash" id="buzonStepTrash" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
+          <div class="buzon-steps-card" id="buzonStepsCard">
+            <div class="buzon-step is-active" data-step="1">1</div>
+            <div class="buzon-step" data-step="2">2</div>
+            <div class="buzon-step" data-step="3">3</div>
+          </div>
         </div>
-        <ul class="buzon-list" id="buzonList">
-          <li class="buzon-empty" id="buzonEmpty">Aún no has agregado contenidos.</li>
-        </ul>
       </div>
     </div>
   </div>
