@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buzón de Contenidos · Célula 3 | Comfama</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../../shared/header.css">
+<link rel="stylesheet" href="../../../shared/tour.css">
+<link rel="stylesheet" href="buzon-de-contenidos.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img class="logo" src="../../../Logo Comfama/Logo.webp" alt="Comfama">
+    <div class="divider"></div>
+    <div class="page-title">Equipo <span>Producto Empresas</span></div>
+  </div>
+  <nav class="top-menu" id="topMenu">
+    <a href="../../../general/general.html"><i class="fa-solid fa-house"></i> General</a>
+    <a href="../../../herramientas/herramientas.html" class="nav-tool">Herramientas</a>
+    <a href="../../../operatividad/operatividad.html" class="nav-tool">Operatividad</a>
+    <a href="../../equipo.html" class="nav-tool active">Equipo</a>
+  </nav>
+  <a class="pill-btn" href="https://www.comfama.com/empresas/" target="_blank" rel="noopener">Negocio Empresas</a>
+</header>
+
+<main class="buzon-page">
+  <div class="buzon-content">
+    <div class="buzon-layout">
+      <div class="buzon-info" id="buzonInfo">
+        <h1><span class="line-deep">Buzón de</span> <span class="line-bright">Contenidos</span></h1>
+        <p><strong>Gestionar tu Buzón de Contenidos es muy fácil:</strong> agrega los datos de cada contenido y revisa el buzón listo para copiar y compartir.</p>
+
+        <div class="buzon-steps-label">PASOS A SEGUIR</div>
+        <div class="buzon-steps-row">
+          <div class="buzon-steps-card" id="buzonStepsCard">
+            <div class="buzon-step" data-step="1"><span class="buzon-step-number">1</span><span class="buzon-step-hover">Agregar datos</span></div>
+            <div class="buzon-step" data-step="2"><span class="buzon-step-number">2</span><span class="buzon-step-hover">Ver buzón</span></div>
+            <div class="buzon-step" data-step="3"><span class="buzon-step-number">3</span><span class="buzon-step-hover">Contactos</span></div>
+          </div>
+          <button type="button" class="buzon-step-trash" id="buzonStepTrash" title="Vaciar el buzón de contenidos" aria-label="Vaciar el buzón de contenidos"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <a class="page-back-btn" href="../../../operatividad/operatividad.html"><i class="fa-solid fa-arrow-left"></i> Volver</a>
+      </div>
+
+      <!-- PASO 1: Agregar datos -->
+      <div class="buzon-step-view" id="buzonFormView" hidden>
+        <div class="buzon-form-plain">
+          <div class="buzon-card-title"><i class="fa-solid fa-pen-to-square"></i> Datos del contenido</div>
+          <form class="buzon-modal-form" id="buzonModalForm">
+            <div class="buzon-form-row">
+            <div class="buzon-modal-field">
+              <label for="buzonContenido">Contenido</label>
+              <select id="buzonContenido">
+                <option value="">Selecciona una categoría</option>
+                <option value="Alimentación Empresarial.png">Alimentación Empresarial</option>
+                <option value="Biosuroeste.png">Biosuroeste</option>
+                <option value="CAE.png">CAE</option>
+                <option value="Ciencias del Comportamiento Empresarial.png">Ciencias del Comportamiento Empresarial</option>
+                <option value="Convenio Matriculas.png">Convenio Matrículas</option>
+                <option value="Cuidado y Bienestar.png">Cuidado y Bienestar</option>
+                <option value="Cultura.png">Cultura</option>
+                <option value="Desarrollo empresarial.png">Desarrollo empresarial</option>
+                <option value="Desarrollo Empresas Turismo.png">Desarrollo Empresas Turismo</option>
+                <option value="Desarrollo LongTail.png">Desarrollo LongTail</option>
+                <option value="Diagnostico.png">Diagnóstico</option>
+                <option value="Educación.png">Educación</option>
+                <option value="Empleo.png">Empleo</option>
+                <option value="Fondos.png">Fondos</option>
+                <option value="Gerencia Social.png">Gerencia Social</option>
+                <option value="Habitat.png">Hábitat</option>
+                <option value="Ley de Emprendimiento.png">Ley de Emprendimiento</option>
+                <option value="Operaciones.png">Operaciones</option>
+                <option value="Otros temas de interes.png">Otros temas de interés</option>
+                <option value="Recreación.png">Recreación</option>
+                <option value="Salud Laboral.png">Salud Laboral</option>
+                <option value="Servicios Financieros.png">Servicios Financieros</option>
+                <option value="Subsidio.png">Subsidio</option>
+                <option value="Transporte Empresarial.png">Transporte Empresarial</option>
+                <option value="Viajes.png">Viajes</option>
+              </select>
+            </div>
+            <div class="buzon-modal-field">
+              <label for="buzonTitulo">Título</label>
+              <input type="text" id="buzonTitulo" placeholder="Ej: Cuida tu salud financiera">
+            </div>
+            </div>
+            <div class="buzon-modal-field buzon-modal-field-grow">
+              <label>Texto</label>
+              <div class="buzon-editor-toolbar" id="buzonEditorToolbar">
+                <button type="button" data-cmd="bold" title="Negrilla"><i class="fa-solid fa-bold"></i></button>
+                <button type="button" data-cmd="italic" title="Cursiva"><i class="fa-solid fa-italic"></i></button>
+                <button type="button" data-cmd="underline" title="Subrayado"><i class="fa-solid fa-underline"></i></button>
+                <button type="button" data-cmd="strikeThrough" title="Tachado"><i class="fa-solid fa-strikethrough"></i></button>
+                <span class="buzon-toolbar-sep"></span>
+                <label class="buzon-toolbar-color" title="Color de texto">
+                  <i class="fa-solid fa-font"></i>
+                  <input type="color" id="buzonColorText" value="#E31C82">
+                </label>
+                <label class="buzon-toolbar-color" title="Resaltar">
+                  <i class="fa-solid fa-highlighter"></i>
+                  <input type="color" id="buzonColorHighlight" value="#FBE1EC">
+                </label>
+                <span class="buzon-toolbar-sep"></span>
+                <button type="button" data-cmd="insertUnorderedList" title="Lista de viñetas"><i class="fa-solid fa-list-ul"></i></button>
+                <button type="button" data-cmd="insertOrderedList" title="Lista numerada"><i class="fa-solid fa-list-ol"></i></button>
+                <button type="button" id="buzonLinkBtn" title="Insertar enlace"><i class="fa-solid fa-link"></i></button>
+                <button type="button" data-cmd="removeFormat" title="Quitar formato"><i class="fa-solid fa-eraser"></i></button>
+                <span class="buzon-toolbar-sep"></span>
+                <button type="button" data-cmd="undo" title="Deshacer"><i class="fa-solid fa-rotate-left"></i></button>
+                <button type="button" data-cmd="redo" title="Rehacer"><i class="fa-solid fa-rotate-right"></i></button>
+                <span class="buzon-toolbar-sep"></span>
+                <label class="buzon-toolbar-table" title="Ancho de la tabla (haz clic dentro de una tabla primero)">
+                  <i class="fa-solid fa-table"></i>
+                  <input type="range" id="buzonTableWidth" min="30" max="100" value="100">
+                  <span id="buzonTableWidthValue">100%</span>
+                </label>
+              </div>
+              <div class="buzon-editor" id="buzonTexto" contenteditable="true" data-placeholder="Escribe o pega aquí el contenido del correo (texto, negrilla, tablas, imágenes...)"></div>
+            </div>
+            <div class="buzon-form-actions">
+              <button type="button" class="buzon-text-back" data-back><i class="fa-solid fa-arrow-left"></i> Volver</button>
+              <button type="submit" class="buzon-modal-save" id="buzonSaveBtn"><i class="fa-solid fa-plus"></i> Agregar contenido</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="buzon-card buzon-list-panel">
+          <div class="buzon-card-title"><i class="fa-solid fa-layer-group"></i> Contenidos agregados <span id="buzonListCount">(0)</span></div>
+          <ul class="buzon-items-list" id="buzonItemsList"></ul>
+        </div>
+      </div>
+
+      <!-- PASO 2: Ver buzón -->
+      <div class="buzon-step-view buzon-step-view--preview" id="buzonBuzonView" hidden>
+        <div class="buzon-form-plain buzon-actions-card">
+          <div class="buzon-plantilla-label">Selecciona la plantilla</div>
+          <div class="buzon-plantilla-row" id="buzonPlantillaRow">
+            <div class="buzon-plantilla-card" data-plantilla="martes">
+              <div class="buzon-plantilla-tag">Martes</div>
+              <div class="buzon-plantilla-number buzon-plantilla-number--martes">1</div>
+            </div>
+            <div class="buzon-plantilla-card" data-plantilla="jueves">
+              <div class="buzon-plantilla-tag">Jueves</div>
+              <div class="buzon-plantilla-number buzon-plantilla-number--jueves">2</div>
+            </div>
+            <div class="buzon-plantilla-card" data-plantilla="extraordinario">
+              <div class="buzon-plantilla-tag">Extra</div>
+              <div class="buzon-plantilla-number buzon-plantilla-number--extra">3</div>
+            </div>
+          </div>
+
+          <div class="buzon-plantilla-label buzon-enviar-label">Listo para enviar</div>
+          <p class="buzon-card-text">Copia el buzón y pégalo con <strong>Ctrl + V</strong> en el cuerpo del correo, o descárgalo si prefieres guardarlo.</p>
+          <div class="buzon-actions-row">
+            <button type="button" class="buzon-modal-save" id="buzonPreviewCopy"><i class="fa-solid fa-copy"></i> Copiar buzón</button>
+            <button type="button" class="buzon-download-btn" id="buzonDownloadBtn"><i class="fa-solid fa-download"></i> Descargar</button>
+          </div>
+          <button type="button" class="buzon-text-back" data-back><i class="fa-solid fa-arrow-left"></i> Volver</button>
+        </div>
+
+        <div class="buzon-card buzon-preview-card">
+          <div class="buzon-preview" id="buzonPreview"></div>
+          <button type="button" class="buzon-color-copy" id="buzonColorCopy">
+            <span class="buzon-color-swatch"></span>
+            <span>Copiar color de título</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PASO 3: Copiar destinatarios -->
+      <div class="buzon-step-view buzon-step-view--dest" id="buzonDestView" hidden>
+        <div class="buzon-view-head">
+          <button type="button" class="buzon-form-back" data-back><i class="fa-solid fa-arrow-left"></i> Volver</button>
+          <div class="buzon-view-head-text">
+            <div class="buzon-view-eyebrow">Paso 3</div>
+            <h2 class="buzon-view-title">Copiar destinatarios</h2>
+            <p class="buzon-view-hint">Guarda aquí la lista de correos a los que envías el buzón. Se conserva para la próxima vez.</p>
+          </div>
+        </div>
+
+        <div class="buzon-card buzon-dest-card">
+          <div class="buzon-card-title"><i class="fa-solid fa-users"></i> Lista de correos</div>
+          <textarea class="buzon-dest-area" id="buzonDestList" rows="10" placeholder="correo1@empresa.com; correo2@empresa.com; ..."></textarea>
+          <button type="button" class="buzon-modal-save" id="buzonDestCopy"><i class="fa-solid fa-copy"></i> Copiar destinatarios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="buzon-imagenes-datos.js"></script>
+<script src="../../../shared/tour.js"></script>
+<script src="../../../shared/page-transition.js"></script><script src="../../../shared/fit-to-viewport.js"></script>
+<script src="buzon-de-contenidos.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
+</body>
+</html>

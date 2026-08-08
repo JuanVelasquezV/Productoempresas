@@ -1,0 +1,60 @@
+html, body{height:100%;}
+body{display:flex; flex-direction:column; height:100dvh;}
+header{flex:0 0 auto;}
+
+.equipo-page{
+  flex:1 1 auto; min-height:0; overflow-y:auto;
+  display:flex; align-items:center;
+}
+.equipo-content{
+  width:100%; max-width:1200px; margin:0 auto; padding:30px 40px;
+}
+
+/* ============ INTRO ============ */
+.equipo-intro{text-align:center; margin-bottom:20px;}
+.eyebrow{
+  font-family:'Playfair Display', serif; font-style:italic; font-weight:500;
+  color:var(--magenta); font-size:17px; margin:0 0 6px; letter-spacing:.2px;
+}
+.equipo-intro h1{font-size:clamp(28px,4vw,40px); font-weight:800; color:var(--text-dark); margin:0 0 12px; letter-spacing:-.6px;}
+.equipo-intro p{font-size:14.5px; color:var(--text-body); max-width:640px; margin:0 auto; line-height:1.65;}
+
+/* ============ GALERÍA DE INTEGRANTES ============ */
+/* El resaltado es solo con :hover (no clic): pasar el cursor sobre la
+   galería atenúa a todos en blanco y negro, y el integrante bajo el
+   cursor recupera su color y se agranda. */
+.equipo-gallery{
+  display:flex; align-items:flex-end; justify-content:center; flex-wrap:nowrap;
+  gap:2px; margin-top:16px; padding:12px 0 60px;
+}
+.equipo-member{
+  position:relative; flex:0 0 auto;
+  transform-origin:bottom center; transition:transform .4s cubic-bezier(.4,0,.2,1), filter .4s ease, opacity .4s ease;
+}
+.equipo-member img{display:block; height:clamp(160px,22vw,260px); width:auto; pointer-events:none;}
+
+.equipo-gallery:hover .equipo-member{filter:grayscale(1); opacity:.5;}
+.equipo-gallery .equipo-member:hover{
+  filter:grayscale(0); opacity:1; transform:scale(1.16); z-index:2;
+}
+
+/* ============ INFO DEL INTEGRANTE (centrada en SU imagen, no en la página) ============ */
+.equipo-member-caption{
+  position:absolute; top:100%; left:50%; transform:translateX(-50%) translateY(4px);
+  width:max-content; max-width:160px; text-align:center;
+  opacity:0; pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.equipo-member:hover .equipo-member-caption{opacity:1; transform:translateX(-50%) translateY(14px);}
+.equipo-member-caption strong{display:block; font-size:13.5px; font-weight:800; color:var(--magenta);}
+.equipo-member-caption span{display:block; font-size:11px; color:var(--text-body); font-weight:600; margin-top:2px;}
+
+@media(max-width:900px){
+  .equipo-gallery{flex-wrap:wrap; gap:8px 4px; padding:30px 0 50px;}
+  .equipo-member img{height:140px;}
+}
+@media(max-width:600px){
+  .equipo-content{padding:24px 16px;}
+  .equipo-intro{margin-bottom:50px;}
+  .equipo-member img{height:110px;}
+}

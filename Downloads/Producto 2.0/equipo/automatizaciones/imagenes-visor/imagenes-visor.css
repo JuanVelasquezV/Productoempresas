@@ -1,0 +1,222 @@
+html, body{height:100%;}
+body{display:flex; flex-direction:column; height:100dvh; overflow:hidden;}
+header{flex:0 0 auto;}
+@keyframes pageFadeIn{
+  from{opacity:0; transform:translateY(14px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.visor-page{
+  max-width:1400px; margin:0 auto; padding:clamp(16px,3vh,40px) 40px clamp(16px,4vh,60px);
+  flex:1 1 auto; min-height:0; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  animation:pageFadeIn .5s ease both;
+}
+.visor-content{display:flex; width:100%; justify-content:center; transform-origin:center center;}
+.visor-layout{display:grid; grid-template-columns:1fr; width:100%; justify-items:center;}
+
+/* ============ INFO (PORTADA) ============ */
+.visor-info{display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center;}
+.visor-info[hidden]{display:none;}
+.visor-info h1{
+  font-size:clamp(30px,4vw,44px); font-weight:800; line-height:1.05; margin:0; letter-spacing:-.6px;
+}
+.visor-info h1 .line-deep{color:var(--magenta-deep);}
+.visor-info h1 .line-bright{color:var(--magenta);}
+.visor-info p{font-size:14.5px; color:var(--text-body); line-height:1.65; max-width:520px; margin:0;}
+.visor-info p strong{color:var(--text-dark);}
+
+/* ============ PASOS (PORTADA) ============ */
+.visor-steps-label{
+  font-size:13px; font-weight:800; letter-spacing:.4px;
+  color:var(--magenta); text-transform:uppercase; margin-top:28px; margin-bottom:16px;
+}
+.visor-steps-row{display:flex; align-items:center; gap:20px; position:relative;}
+.visor-steps-card{
+  flex:0 0 auto; display:flex; gap:22px;
+  background:var(--card); box-shadow:0 2px 10px rgba(0,0,0,.06); border-radius:26px; padding:16px;
+}
+.visor-step-trash{
+  position:absolute; left:100%; bottom:0; margin-left:20px;
+  flex:0 0 auto; width:52px; height:52px; border-radius:16px;
+  background:var(--card); border:none; color:var(--magenta);
+  display:flex; align-items:center; justify-content:center; font-size:17px; cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.06);
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.visor-step-trash:hover{color:var(--magenta-deep); transform:translateY(-3px);}
+.visor-step{
+  position:relative; flex:0 0 auto; width:112px; height:112px; border-radius:20px; background:var(--pink-pale);
+  color:var(--magenta-deep); display:flex; align-items:center; justify-content:center;
+  font-size:42px; font-weight:800; cursor:pointer;
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.visor-step:hover{transform:translateY(-3px);}
+.visor-step.is-done{background:var(--magenta); color:#fff;}
+.visor-step.is-downloaded{background:#8fd6ac; color:#1f5c3a;}
+
+.visor-step-number, .visor-step-hover{transition:opacity .15s ease;}
+.visor-step-hover{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  text-align:center; line-height:1.2; padding:0 8px; font-size:13px; font-weight:800; opacity:0;
+}
+.visor-step:hover:has(.visor-step-hover) .visor-step-number{opacity:0;}
+.visor-step:hover .visor-step-hover{opacity:1;}
+
+/* Paso 1: al pasar el mouse se divide en dos mitades — "BD" (abre el
+   Excel maestro en SharePoint) y "Subir" (el comportamiento de siempre). */
+.visor-step-halves{
+  position:absolute; inset:0; display:flex; flex-direction:column; opacity:0; border-radius:20px; overflow:hidden;
+  transition:opacity .15s ease;
+}
+.visor-step--split:hover:has(.visor-step-halves) .visor-step-number{opacity:0;}
+.visor-step--split:hover .visor-step-halves{opacity:1;}
+.visor-step-half{
+  flex:1 1 0; display:flex; align-items:center; justify-content:center;
+  text-align:center; white-space:nowrap; padding:0 4px; font-size:11px; font-weight:800;
+  color:inherit; text-decoration:none; cursor:pointer;
+  transition:background .15s ease;
+}
+.visor-step-half:hover{background:rgba(255,255,255,.35);}
+.visor-step-half + .visor-step-half{border-top:1px solid rgba(0,0,0,.12);}
+
+/* ============ ESTRUCTURA DEL RESULTADO ============ */
+.visor-step-view{
+  display:flex; flex-direction:column; gap:20px; width:100%; max-width:1100px;
+  animation:pageFadeIn .35s ease both;
+}
+.visor-step-view[hidden]{display:none;}
+
+/* ============ TARJETAS ============ */
+.visor-card{
+  background:var(--card); border-radius:20px; box-shadow:0 2px 14px rgba(0,0,0,.05);
+  padding:22px 24px; display:flex; flex-direction:column; gap:14px; width:100%; min-width:0;
+}
+.visor-summary-row{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;}
+.visor-stat-card{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  padding:18px 12px; border-radius:16px; text-align:center; border:1px solid transparent;
+}
+.visor-stat-card .num{font-size:26px; font-weight:800; line-height:1.1;}
+.visor-stat-card .label{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.2px;}
+
+.visor-stat-card--neutral{background:var(--card); border-color:#eee9e6;}
+.visor-stat-card--neutral .num{color:var(--magenta-deep);}
+.visor-stat-card--neutral .label{color:var(--text-body);}
+
+.visor-stat-card--exact{background:#e2f5e8; border-color:#c7ead2;}
+.visor-stat-card--exact .num{color:#1f5c3a;}
+.visor-stat-card--exact .label{color:#2f7a52;}
+
+.visor-stat-card--approx{background:#fbeecb; border-color:#f3dfa5;}
+.visor-stat-card--approx .num{color:#8a5a12;}
+.visor-stat-card--approx .label{color:#9c6d1e;}
+
+.visor-stat-card--none{background:#fbe1e1; border-color:#f3c6c6;}
+.visor-stat-card--none .num{color:#9c2b2b;}
+.visor-stat-card--none .label{color:#b04040;}
+
+/* ============ TABLA (sin tarjeta detrás, directo en la página) ============ */
+.visor-table-card{display:flex; flex-direction:column; gap:14px; width:100%; min-width:0;}
+.visor-table-wrap{
+  max-height:46vh; overflow:auto; border-radius:10px; border:1px solid #d9d9d9; background:#fff;
+}
+.visor-table{width:100%; border-collapse:collapse; font-size:12.5px; background:#fff;}
+.visor-table thead th{
+  position:sticky; top:0; background:#f7f7f7; color:var(--text-dark);
+  font-size:10.5px; text-transform:uppercase; font-weight:800; text-align:left; padding:10px 14px;
+  border-bottom:1px solid #d9d9d9;
+}
+.visor-table thead th:not(:last-child), .visor-table tbody td:not(:last-child){border-right:1px solid #e6e6e6;}
+.visor-table tbody td{padding:9px 14px; border-top:1px solid #e6e6e6; color:var(--text-dark); vertical-align:middle; background:#fff;}
+.visor-table thead th:last-child, .visor-table tbody td:last-child{text-align:center;}
+
+/* Al pasar el mouse, la fila se tiñe del color de su estado */
+.visor-table tbody tr{transition:background-color .15s ease;}
+.visor-row--exact:hover td{background:#e2f5e8;}
+.visor-row--approx:hover td{background:#fbeecb;}
+.visor-row--none:hover td{background:#fbe1e1;}
+
+/* Scrollbar visible pero sin las flechas arriba/abajo */
+.visor-table-wrap::-webkit-scrollbar{width:10px; height:10px;}
+.visor-table-wrap::-webkit-scrollbar-button{display:none; width:0; height:0;}
+.visor-table-wrap::-webkit-scrollbar-track{background:transparent;}
+.visor-table-wrap::-webkit-scrollbar-thumb{background:#d0d0d0; border-radius:999px; border:2px solid #fff;}
+.visor-table-wrap::-webkit-scrollbar-thumb:hover{background:#b8b8b8;}
+.visor-table-wrap{scrollbar-width:thin; scrollbar-color:#d0d0d0 transparent;}
+.visor-badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:26px; height:26px; border-radius:999px; font-size:12px;
+}
+.visor-badge--exact{background:#e2f5e8; color:#1f5c3a;}
+.visor-badge--approx{background:#fbeecb; color:#8a5a12;}
+.visor-badge--none{background:#fbe1e1; color:#9c2b2b;}
+
+.visor-code-input{
+  width:100%; max-width:130px; border:1.5px solid #e5e3e0; border-radius:8px; padding:6px 8px;
+  font-family:'Manrope', sans-serif; font-size:12.5px; color:var(--text-dark);
+  background:var(--bg); outline:none; transition:border-color .2s ease;
+}
+.visor-code-input:focus{border-color:var(--pink-soft);}
+.visor-code-input::placeholder{color:#b6b1ab; font-size:11px;}
+
+/* Al pasar el mouse o seleccionar un campo de código: si está repetido en
+   dos o más imágenes se resalta en rojo (tanto el que se tocó como el otro
+   que ya tenía ese código); si no está repetido, se resalta en verde o
+   amarillo según qué tan buena fue la coincidencia con el Excel (mismos
+   colores que la insignia de Estado), para no confundirlo con un duplicado. */
+.visor-code-input--duplicate,
+.visor-code-input--match-none{
+  border-color:#e2574c; background:#fdecea; color:#9c2b2b;
+}
+.visor-code-input--match-exact{
+  border-color:#2f8a52; background:#e2f5e8; color:#1f5c3a;
+}
+.visor-code-input--match-approx{
+  border-color:#c98a1f; background:#fbeecb; color:#8a5a12;
+}
+.visor-code-input--duplicate:focus,
+.visor-code-input--match-none:focus{border-color:#e2574c;}
+.visor-code-input--match-exact:focus{border-color:#2f8a52;}
+.visor-code-input--match-approx:focus{border-color:#c98a1f;}
+
+/* ============ BOTONES (Volver a la izquierda, descargas a la derecha) ============ */
+.visor-result-footer{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+.visor-result-actions{display:flex; flex-wrap:wrap; gap:10px;}
+.visor-modal-save{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:var(--magenta); color:#fff; border:none; border-radius:12px;
+  padding:13px 20px; font-weight:700; font-size:13.5px; cursor:pointer;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+  transition:background .2s ease;
+}
+.visor-modal-save:hover{background:var(--magenta-deep);}
+
+.visor-text-back{
+  display:inline-flex; align-items:center; gap:8px; background:none; border:none;
+  color:var(--text-body); font-weight:700; font-size:13.5px; cursor:pointer; padding:0;
+  transition:color .2s ease;
+}
+.visor-text-back:hover{color:var(--magenta);}
+
+/* ============ VOLVER (debajo de los pasos) ============ */
+.page-back-btn{
+  margin-top:16px;
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--text-body); font-weight:700; font-size:14px; transition:color .2s ease;
+}
+.page-back-btn i{font-size:12px;}
+.page-back-btn:hover{color:var(--magenta);}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .visor-page{padding:24px 20px 40px; min-height:0;}
+  .visor-summary-row{grid-template-columns:repeat(2, 1fr); row-gap:14px;}
+}
+@media(max-width:520px){
+  .visor-steps-card{padding:10px; gap:12px;}
+  .visor-step{width:76px; height:76px; font-size:30px;}
+  .visor-result-footer{flex-direction:column; align-items:stretch;}
+  .visor-result-actions{flex-direction:column;}
+  .visor-result-actions{flex-direction:column;}
+}

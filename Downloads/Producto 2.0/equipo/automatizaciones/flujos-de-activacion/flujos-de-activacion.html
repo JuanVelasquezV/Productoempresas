@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flujos de Activación · Célula 1 | Comfama</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../../shared/header.css">
+<link rel="stylesheet" href="../../../shared/tour.css">
+<link rel="stylesheet" href="flujos-de-activacion.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img class="logo" src="../../../Logo Comfama/Logo.webp" alt="Comfama">
+    <div class="divider"></div>
+    <div class="page-title">Equipo <span>Producto Empresas</span></div>
+  </div>
+  <nav class="top-menu" id="topMenu">
+    <a href="../../../general/general.html"><i class="fa-solid fa-house"></i> General</a>
+    <a href="../../../herramientas/herramientas.html" class="nav-tool">Herramientas</a>
+    <a href="../../../operatividad/operatividad.html" class="nav-tool">Operatividad</a>
+    <a href="../../equipo.html" class="nav-tool active">Equipo</a>
+  </nav>
+  <a class="pill-btn" href="https://www.comfama.com/empresas/" target="_blank" rel="noopener">Negocio Empresas</a>
+</header>
+
+<main class="flujos-page">
+  <div class="flujos-content">
+    <div class="flujos-layout">
+      <div class="flujos-info" id="flujosInfo">
+        <h1><span class="line-deep">Flujos de</span> <span class="line-bright">Activación</span></h1>
+        <p><strong>Armar tu Flujo de Activación es muy fácil:</strong> agrega las etapas, revisa el diagrama ya armado y descárgalo listo para compartir.</p>
+
+        <div class="flujos-steps-label">PASOS A SEGUIR</div>
+        <div class="flujos-steps-row">
+          <div class="flujos-steps-card" id="flujosStepsCard">
+            <div class="flujos-step" data-step="1"><span class="flujos-step-number">1</span><span class="flujos-step-hover">Agregar datos</span></div>
+            <div class="flujos-step" data-step="2"><span class="flujos-step-number">2</span><span class="flujos-step-hover">Ver flujo</span></div>
+            <div class="flujos-step" data-step="3"><span class="flujos-step-number">3</span><span class="flujos-step-hover">Descargar flujo</span></div>
+          </div>
+          <button type="button" class="flujos-step-trash" id="flujosStepTrash" title="Vaciar el flujo" aria-label="Vaciar el flujo"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <a class="page-back-btn" href="../../../operatividad/operatividad.html"><i class="fa-solid fa-arrow-left"></i> Volver</a>
+      </div>
+
+      <!-- PASO 1: Agregar datos -->
+      <div class="flujos-step-view" id="flujosFormView" hidden>
+        <div class="flujos-form-plain">
+          <div class="flujos-card-title"><i class="fa-solid fa-id-card"></i> Datos generales del flujo</div>
+          <div class="flujos-form-row">
+            <div class="flujos-modal-field">
+              <label for="flujosMetaReferencia">Nombre de la referencia</label>
+              <input type="text" id="flujosMetaReferencia" placeholder="Ej: Activación Portafolio 2026">
+            </div>
+            <div class="flujos-modal-field">
+              <label for="flujosMetaCodigo">Código</label>
+              <input type="text" id="flujosMetaCodigo" placeholder="Ej: 40000000">
+            </div>
+          </div>
+          <div class="flujos-modal-field">
+            <label for="flujosMetaNegocio">Negocio Capacidad</label>
+            <input type="text" id="flujosMetaNegocio" placeholder="Ej: Negocio Capacidad">
+          </div>
+
+          <div class="flujos-card-title flujos-card-title-mt"><i class="fa-solid fa-pen-to-square"></i> Datos de la etapa</div>
+          <form class="flujos-modal-form" id="flujosModalForm">
+            <div class="flujos-modal-field">
+              <label for="flujosTipo">Tipo de etapa</label>
+              <select id="flujosTipo">
+                <option value="proceso" selected>Proceso</option>
+                <option value="decision">Decisión</option>
+              </select>
+            </div>
+
+            <!-- Proceso: un solo texto, y a qué rama pertenece (si sigue a una Decisión) -->
+            <div id="flujosProcesoFields" class="flujos-field-group">
+              <div class="flujos-modal-field">
+                <label for="flujosRama">Rama</label>
+                <select id="flujosRama">
+                  <option value="">Línea principal</option>
+                  <option value="si">SI (rama de decisión)</option>
+                  <option value="no">NO (rama de decisión)</option>
+                </select>
+              </div>
+              <div class="flujos-modal-field">
+                <label for="flujosTexto">Texto</label>
+                <textarea id="flujosTexto" rows="3" placeholder="Ej: Enviar correo de bienvenida"></textarea>
+              </div>
+            </div>
+
+            <!-- Decisión: la pregunta, y de una vez el texto de cada rama -->
+            <div id="flujosDecisionFields" class="flujos-field-group" hidden>
+              <div class="flujos-modal-field">
+                <label for="flujosDecisionTexto">Pregunta de la decisión</label>
+                <textarea id="flujosDecisionTexto" rows="2" placeholder="Ej: ¿Cumple requisitos?"></textarea>
+              </div>
+              <div class="flujos-modal-field">
+                <label for="flujosSiTexto">Si la respuesta es SI</label>
+                <textarea id="flujosSiTexto" rows="2" placeholder="Ej: Notificar aprobación"></textarea>
+              </div>
+              <div class="flujos-modal-field">
+                <label for="flujosNoTexto">Si la respuesta es NO</label>
+                <textarea id="flujosNoTexto" rows="2" placeholder="Ej: Notificar rechazo"></textarea>
+              </div>
+              <p class="flujos-card-text">Las dos ramas se unen de nuevo más adelante y el diagrama sigue normal por la misma línea.</p>
+            </div>
+
+            <div class="flujos-form-actions">
+              <button type="button" class="flujos-text-back" data-back><i class="fa-solid fa-arrow-left"></i> Volver</button>
+              <button type="submit" class="flujos-modal-save" id="flujosSaveBtn"><i class="fa-solid fa-plus"></i> Agregar etapa</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="flujos-card flujos-list-panel">
+          <div class="flujos-card-title"><i class="fa-solid fa-layer-group"></i> Etapas agregadas <span id="flujosListCount">(0)</span></div>
+          <ul class="flujos-items-list" id="flujosItemsList"></ul>
+        </div>
+      </div>
+
+      <!-- PASO 2: Ver flujo -->
+      <div class="flujos-step-view flujos-step-view--full" id="flujosVerView" hidden>
+        <div class="flujos-card flujos-diagram-card flujos-diagram-card--full">
+          <div class="flujos-diagram-scroll" id="flujosDiagramVer"></div>
+        </div>
+        <button type="button" class="flujos-text-back" data-back><i class="fa-solid fa-arrow-left"></i> Volver</button>
+      </div>
+
+      <!-- PASO 3: Descargar flujo -->
+      <div class="flujos-step-view flujos-step-view--preview" id="flujosDescargarView" hidden>
+        <div class="flujos-form-plain flujos-actions-card">
+          <div class="flujos-card-title"><i class="fa-solid fa-download"></i> Descargar flujo</div>
+          <p class="flujos-card-text">Descarga el diagrama de tu Flujo de Activación como imagen, lista para compartir o pegar en un documento.</p>
+          <div class="flujos-actions-row">
+            <button type="button" class="flujos-download-btn" id="flujosDownloadBtn"><i class="fa-solid fa-download"></i> Descargar imagen</button>
+          </div>
+          <button type="button" class="flujos-text-back" data-back><i class="fa-solid fa-arrow-left"></i> Volver</button>
+        </div>
+
+        <div class="flujos-card flujos-diagram-card">
+          <div class="flujos-diagram-scroll" id="flujosDiagramDescargar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="../../../shared/tour.js"></script>
+<script src="../../../shared/page-transition.js"></script><script src="../../../shared/fit-to-viewport.js"></script>
+<script src="flujos-de-activacion.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
+</body>
+</html>

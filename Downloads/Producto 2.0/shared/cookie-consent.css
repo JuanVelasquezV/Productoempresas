@@ -1,0 +1,26 @@
+/* ============ AVISO DE COOKIES ============ */
+.cookie-banner{
+  position:fixed; left:20px; right:20px; bottom:20px; z-index:9999;
+  max-width:640px; margin:0 auto;
+  background:#fff; border-radius:16px; padding:20px 24px;
+  box-shadow:0 10px 40px rgba(0,0,0,.18);
+  display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+  transform:translateY(140%); opacity:0;
+  transition:transform .4s cubic-bezier(0,0,.2,1), opacity .4s;
+}
+.cookie-banner.show{transform:translateY(0); opacity:1;}
+.cookie-banner p{
+  margin:0; flex:1 1 320px; font-size:13.5px; line-height:1.5; color:var(--text-body,#6E6E6E);
+}
+.cookie-banner p a{color:var(--magenta,#E31C82); font-weight:700; text-decoration:underline;}
+.cookie-banner-actions{display:flex; gap:10px; flex:0 0 auto;}
+.cookie-banner-actions button{
+  border:none; border-radius:999px; font-size:13px; font-weight:700;
+  padding:10px 20px; cursor:pointer; white-space:nowrap;
+}
+.cookie-accept{background:var(--magenta,#E31C82); color:#fff;}
+.cookie-reject{background:#F2F1EF; color:var(--text-dark,#262626);}
+
+@media(max-width:600px){
+  .cookie-banner{left:12px; right:12px; bottom:12px; padding:18px;}
+}

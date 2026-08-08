@@ -53,10 +53,13 @@ header{
   display:flex; align-items:center; gap:4px; background:#fff;
   border-radius:999px; padding:6px; box-shadow:0 2px 10px rgba(0,0,0,.06);
 }
-.top-menu a{font-size:13px; font-weight:700; color:var(--text-dark); padding:10px 20px; border-radius:999px; transition:.2s;}
+.top-menu a{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--text-dark); white-space:nowrap; padding:10px 16px; border-radius:999px; transition:.2s;}
 .top-menu a:hover:not(.active){color:var(--magenta);}
-.top-menu a.active{background:#ececec; color:var(--text-dark);}
-.top-menu a:first-child.active{background:var(--pink-pale); color:var(--magenta-deep);}
+.top-menu a.active{color:var(--magenta);}
+/* "General" siempre se ve destacado (rosado), sin importar la página activa. */
+.top-menu a:first-child{background:var(--pink-pale); color:var(--magenta-deep);}
+.top-menu a:first-child:hover{color:var(--magenta-deep);}
+
 .pill-btn{
   background:var(--magenta); color:#fff; border:none;
   padding:10px 22px; border-radius:24px; font-size:12.5px; font-weight:700; letter-spacing:.3px;
@@ -78,7 +81,11 @@ header{
   transition:opacity .45s ease;
 }
 .slide.active{opacity:1; pointer-events:auto;}
-.slide-inner{max-width:var(--max-w); width:100%; overflow:hidden; transform-origin:center center; will-change:transform;}
+.slide-inner{
+  max-width:var(--max-w); width:100%; overflow:hidden;
+  transform-origin:center center; will-change:transform;
+  flex-shrink:0;
+}
 
 .slide-head{text-align:center; margin-bottom:26px;}
 .slide-head h2{font-size:30px; font-weight:800; color:var(--magenta); letter-spacing:-.6px;}
@@ -105,6 +112,15 @@ header{
 .slide-counter{
   position:absolute; right:30px; font-size:12px; color:var(--text-body); font-weight:600;
   letter-spacing:.5px; font-variant-numeric:tabular-nums;
+}
+.legal-links{
+  position:absolute; left:30px; font-size:11.5px; color:var(--text-body);
+}
+.legal-links a{color:var(--text-body); text-decoration:underline;}
+.legal-links a:hover{color:var(--magenta);}
+.legal-links .legal-links-dot{margin:0 6px;}
+@media(max-width:700px){
+  .legal-links{display:none;}
 }
 
 /* ============ HERO / PORTADA ============ */
@@ -366,8 +382,8 @@ header{
   :root{--header-h:60px; --nav-h:56px;}
   header{padding:0 18px;}
   .page-title{display:none;}
-  .top-menu{gap:14px;}
-  .top-menu a{font-size:11.5px;}
+  .top-menu{gap:2px; padding:4px;}
+  .top-menu a{font-size:11px; padding:8px 10px;}
   .slide{padding:16px 20px;}
   .team-card{flex-basis:calc((100% - 2*14px)/3);}
   .celulas-wrap{flex-direction:column; gap:14px;}

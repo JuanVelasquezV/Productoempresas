@@ -1,0 +1,84 @@
+/* ============ TOUR DE AYUDA (reutilizable en cualquier página) ============
+   Requiere shared/header.css cargado antes (usa las variables --magenta,
+   --magenta-deep, --pink-soft, --text-dark, --text-body) y shared/tour.js,
+   que arma el marcado y la lógica. Cada página solo llama a
+   initPageTour([...pasos]) con sus propios selectores y textos. */
+
+.page-tour-btn{
+  position:fixed; bottom:28px; right:28px; z-index:9989;
+  width:46px; height:46px; border-radius:50%; border:none;
+  background:var(--magenta); color:#fff; font-size:16px;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:background .2s ease;
+}
+.page-tour-btn:hover{background:var(--magenta-deep);}
+
+.page-tour-overlay{
+  position:fixed; inset:0; z-index:9990;
+  background:rgba(20,15,20,.72);
+  opacity:0; pointer-events:none;
+  transition:opacity .3s ease;
+}
+.page-tour-overlay[hidden]{display:none;}
+.page-tour-overlay.is-visible{opacity:1; pointer-events:auto;}
+
+.page-tour-close{
+  position:fixed; top:24px; right:28px; z-index:9996;
+  width:38px; height:38px; border-radius:50%; border:none;
+  background:#fff; color:var(--text-dark); font-size:14px;
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+  transition:background .2s ease, color .2s ease;
+}
+.page-tour-close:hover{background:var(--pink-pale); color:var(--magenta-deep);}
+
+/* Fondo claro + borde detrás del elemento señalado, posicionado por JS
+   (shared/tour.js) según su tamaño real. */
+.page-tour-backdrop{
+  position:fixed; z-index:9994; pointer-events:none;
+  background:var(--card);
+  box-shadow:0 0 0 3px var(--magenta);
+  opacity:0;
+  transition:opacity .2s ease, top .35s ease, left .35s ease, width .35s ease, height .35s ease;
+}
+.page-tour-backdrop.is-visible{opacity:1;}
+
+/* Copia visual del elemento señalado (ver shared/tour.js): se posiciona
+   por JS exactamente sobre el original, con z-index alto y sin depender
+   del contexto de apilamiento de sus ancestros originales. No es
+   interactiva (el original, debajo, queda oscurecido pero no se usa). */
+.page-tour-target-clone{
+  position:fixed !important; z-index:9995; margin:0 !important;
+  pointer-events:none; transform:none !important;
+}
+
+.page-tour-card{
+  position:fixed; z-index:9996; width:266px; max-width:calc(100vw - 32px);
+  background:#fff; border-radius:16px; padding:18px 20px;
+  box-shadow:0 16px 40px rgba(0,0,0,.28);
+  opacity:0; transform:translateY(6px);
+  transition:opacity .25s ease, transform .25s ease, top .35s ease, left .35s ease;
+}
+.page-tour-card.is-visible{opacity:1; transform:translateY(0);}
+.page-tour-card-head{display:flex; align-items:center; gap:10px;}
+.page-tour-card-num{
+  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  width:22px; height:22px; border-radius:50%; background:var(--magenta); color:#fff;
+  font-size:11.5px; font-weight:800;
+}
+.page-tour-card-title{font-size:13.5px; font-weight:800; color:var(--magenta-deep);}
+.page-tour-card-text{font-size:12.5px; color:var(--text-body); line-height:1.6; margin:10px 0 0;}
+.page-tour-card-foot{display:flex; align-items:center; justify-content:space-between; margin-top:16px;}
+.page-tour-dots{display:flex; gap:6px;}
+.page-tour-dots span{width:6px; height:6px; border-radius:50%; background:var(--pink-soft); transition:background .2s ease, transform .2s ease;}
+.page-tour-dots span.is-active{background:var(--magenta); transform:scale(1.25);}
+.page-tour-nav{display:flex; align-items:center; gap:8px;}
+.page-tour-prev, .page-tour-next{
+  border:none; border-radius:20px; padding:8px 14px; font-size:12px; font-weight:700; cursor:pointer;
+  transition:background .2s ease, color .2s ease;
+}
+.page-tour-prev{background:none; color:var(--text-body);}
+.page-tour-prev:hover{color:var(--magenta-deep);}
+.page-tour-prev:disabled{visibility:hidden;}
+.page-tour-next{background:var(--magenta); color:#fff;}
+.page-tour-next:hover{background:var(--magenta-deep);}
