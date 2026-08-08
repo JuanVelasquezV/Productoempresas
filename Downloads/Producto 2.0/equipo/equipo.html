@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipo | Comfama</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../shared/header.css">
+<link rel="stylesheet" href="../shared/tour.css">
+<link rel="stylesheet" href="equipo.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img class="logo" src="../Logo Comfama/Logo.webp" alt="Comfama">
+    <div class="divider"></div>
+    <div class="page-title">Equipo <span>Producto Empresas</span></div>
+  </div>
+  <nav class="top-menu" id="topMenu">
+    <a href="../general/general.html"><i class="fa-solid fa-house"></i> General</a>
+    <a href="../herramientas/herramientas.html" class="nav-tool">Herramientas</a>
+    <a href="../operatividad/operatividad.html" class="nav-tool">Operatividad</a>
+    <a href="equipo.html" class="nav-tool active">Equipo</a>
+  </nav>
+  <a class="pill-btn" href="https://www.comfama.com/empresas/" target="_blank" rel="noopener">Negocio Empresas</a>
+</header>
+
+<main class="equipo-page">
+  <div class="equipo-content">
+
+    <div class="equipo-intro">
+      <h1>Conoce nuestro equipo</h1>
+      <p>Somos el equipo que hace posible la estrategia de Comfama en el ecosistema empresarial: materializamos el portafolio de productos y servicios para las empresas.</p>
+    </div>
+
+    <div class="equipo-gallery" id="equipoGallery">
+      <div class="equipo-member">
+        <img src="../Fotos Integrantes/Dibujos/1.png" alt="Claudia Montoya">
+        <div class="equipo-member-caption"><strong>Claudia Montoya</strong><span>Profesional de Producto</span></div>
+      </div>
+      <div class="equipo-member">
+        <img src="../Fotos Integrantes/Dibujos/2.png" alt="Cristian Chaves">
+        <div class="equipo-member-caption"><strong>Cristian Chaves</strong><span>Profesional de Producto</span></div>
+      </div>
+      <div class="equipo-member">
+        <img src="../Fotos Integrantes/Dibujos/3.png" alt="Diego Echeverry">
+        <div class="equipo-member-caption"><strong>Diego Echeverry</strong><span>Profesional de Producto</span></div>
+      </div>
+      <div class="equipo-member">
+        <img src="../Fotos Integrantes/Dibujos/4.png" alt="Mariana Gonzales">
+        <div class="equipo-member-caption"><strong>Mariana Gonzales</strong><span>Auxiliar Operativo</span></div>
+      </div>
+      <div class="equipo-member">
+        <img src="../Fotos Integrantes/Dibujos/5.png" alt="Estefania Osorio">
+        <div class="equipo-member-caption"><strong>Estefania Osorio</strong><span>Profesional de Producto</span></div>
+      </div>
+      <div class="equipo-member">
+        <img src="../Fotos Integrantes/Dibujos/6.png" alt="Caterin Castrillón">
+        <div class="equipo-member-caption"><strong>Caterin Castrillón</strong><span>Profesional de Producto</span></div>
+      </div>
+      <div class="equipo-member">
+        <img src="../Fotos Integrantes/Dibujos/7.png" alt="Juan José Velásquez">
+        <div class="equipo-member-caption"><strong>Juan José Velásquez</strong><span>Aprendiz Productivo</span></div>
+      </div>
+      <div class="equipo-member">
+        <img src="../Fotos Integrantes/Dibujos/8.png" alt="Maria Adelaida Gallo">
+        <div class="equipo-member-caption"><strong>Maria Adelaida Gallo</strong><span>Profesional de Producto</span></div>
+      </div>
+      <div class="equipo-member">
+        <img src="../Fotos Integrantes/Dibujos/9.png" alt="Maria Clara Gómez">
+        <div class="equipo-member-caption"><strong>Maria Clara Gómez</strong><span>Aprendiz Productivo</span></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="../shared/tour.js"></script>
+<script src="../shared/page-transition.js"></script>
+<script src="equipo.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
+</body>
+</html>

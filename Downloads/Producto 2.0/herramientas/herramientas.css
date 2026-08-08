@@ -1,0 +1,56 @@
+html, body{height:100%;}
+body{display:flex; flex-direction:column; height:100dvh; overflow:hidden;}
+header{flex:0 0 auto;}
+
+.tools-stage{
+  flex:1 1 auto; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:24px 40px;
+}
+.tools-content{
+  display:flex; flex-direction:column; align-items:center; width:100%;
+  transform-origin:center center;
+}
+.page-heading{
+  text-align:center; font-size:clamp(24px,3.4vw,36px); font-weight:800; color:var(--text-dark);
+  margin:0 0 48px; letter-spacing:-.5px;
+}
+.page-heading span{color:var(--magenta);}
+
+/* Siempre 6 columnas × 2 filas: en pantallas angostas las tarjetas se
+   encogen de ancho (no se agregan más filas) gracias al max-width que baja
+   por media query; si aun así no cabe de alto (p.ej. laptops de 14"), el
+   fit-to-viewport.js compartido encoge todo el grid en vez de forzar
+   scroll o cortar contenido. */
+.tools-grid{
+  width:100%; max-width:1560px;
+  display:grid; grid-template-columns:repeat(6, 1fr); gap:16px;
+  transform-origin:center center;
+}
+
+/* Las imágenes ya traen la tarjeta (fondo, ícono, título y subtítulo)
+   dibujada dentro del PNG, así que el enlace solo envuelve la imagen.
+   Los PNG tienen ~11% de margen transparente en cada lado (recorte propio
+   del diseño): eso hacía que se vieran separadas aunque el gap del grid
+   fuera casi cero. Se recorta agrandando la imagen dentro de un
+   contenedor con overflow:hidden, del mismo tamaño que antes. */
+.tool-card{
+  display:block; overflow:hidden; border-radius:20px;
+}
+.tool-card img{
+  display:block; width:100%; height:auto;
+  transform:scale(1.15); transition:transform .2s ease;
+}
+.tool-card:hover img{transform:scale(1.2);}
+
+@media(max-width:1000px){
+  .tools-grid{gap:12px;}
+}
+@media(max-width:760px){
+  .tools-stage{padding:20px 18px;}
+  .tools-grid{gap:8px;}
+}
+@media(max-width:480px){
+  .tools-stage{padding:14px 10px;}
+  .tools-grid{gap:5px;}
+}

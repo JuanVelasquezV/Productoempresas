@@ -1,0 +1,416 @@
+html, body{height:100%;}
+body{display:flex; flex-direction:column; height:100dvh; overflow:hidden;}
+header{flex:0 0 auto;}
+@keyframes pageFadeIn{
+  from{opacity:0; transform:translateY(14px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.hacky-page{
+  max-width:1500px; margin:0 auto; padding:clamp(16px,3vh,40px) 40px clamp(16px,4vh,60px);
+  flex:1 1 auto; min-height:0; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  animation:pageFadeIn .5s ease both;
+}
+.hacky-content{display:flex; width:100%; justify-content:center; transform-origin:center center;}
+
+.hacky-layout{display:grid; grid-template-columns:1fr; width:100%; justify-items:center;}
+
+/* ============ INFO (PORTADA) ============ */
+.hacky-info{display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center;}
+.hacky-info[hidden]{display:none;}
+.hacky-info h1{
+  font-size:clamp(30px,4vw,44px); font-weight:800; line-height:1.05; margin:0; letter-spacing:-.6px;
+}
+.hacky-info h1 .line-deep{color:var(--magenta-deep);}
+.hacky-info h1 .line-bright{color:var(--magenta);}
+.hacky-info p{font-size:14.5px; color:var(--text-body); line-height:1.65; max-width:520px; margin:0;}
+.hacky-info p strong{color:var(--text-dark);}
+
+/* ============ PASOS (PORTADA) ============ */
+.hacky-steps-label{
+  font-size:13px; font-weight:800; letter-spacing:.4px;
+  color:var(--magenta); text-transform:uppercase; margin-top:28px; margin-bottom:16px;
+}
+.hacky-steps-row{display:flex; align-items:center; gap:20px; position:relative;}
+.hacky-steps-card{
+  flex:0 0 auto; display:flex; gap:22px;
+  background:var(--card); box-shadow:0 2px 10px rgba(0,0,0,.06); border-radius:26px; padding:16px;
+}
+.hacky-step-trash{
+  position:absolute; left:100%; bottom:0; margin-left:20px;
+  flex:0 0 auto; width:52px; height:52px; border-radius:16px;
+  background:var(--card); border:none; color:var(--magenta);
+  display:flex; align-items:center; justify-content:center; font-size:17px; cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.06);
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.hacky-step-trash:hover{color:var(--magenta-deep); transform:translateY(-3px);}
+.hacky-step{
+  position:relative; flex:0 0 auto; width:112px; height:112px; border-radius:20px; background:var(--pink-pale);
+  color:var(--magenta-deep); display:flex; align-items:center; justify-content:center;
+  font-size:42px; font-weight:800; cursor:pointer;
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.hacky-step:hover{transform:translateY(-3px);}
+.hacky-step.is-active{background:var(--magenta); color:#fff;}
+.hacky-step.is-copied{background:#8fd6ac; color:#1f5c3a;}
+
+.hacky-step-number, .hacky-step-hover{transition:opacity .15s ease;}
+.hacky-step-hover{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  text-align:center; line-height:1.2; padding:0 8px; font-size:13px; font-weight:800; opacity:0;
+}
+.hacky-step:hover:has(.hacky-step-hover) .hacky-step-number{opacity:0;}
+.hacky-step:hover .hacky-step-hover{opacity:1;}
+
+/* ============ ESTRUCTURA DE CADA PASO ============ */
+.hacky-step-view{
+  display:grid; grid-template-columns:1fr 1fr; gap:64px; width:100%; align-items:start;
+  animation:pageFadeIn .35s ease both;
+}
+.hacky-step-view[hidden]{display:none;}
+.hacky-step-view--preview{grid-template-columns:340px minmax(0,1fr);}
+
+/* ============ TARJETAS ============ */
+.hacky-card{
+  background:var(--card); border-radius:20px; box-shadow:0 2px 14px rgba(0,0,0,.05);
+  padding:24px; display:flex; flex-direction:column; gap:16px; width:100%; min-width:0;
+}
+.hacky-form-plain{
+  display:flex; flex-direction:column; gap:16px; width:100%; min-width:0;
+}
+.hacky-card-title{
+  display:flex; align-items:center; gap:10px;
+  font-size:14px; font-weight:800; color:var(--magenta-deep);
+  padding-bottom:12px; border-bottom:1px solid #f0eeec;
+}
+.hacky-card-title-mt{margin-top:8px;}
+.hacky-card-title i{color:var(--magenta); font-size:13px;}
+.hacky-card-text{font-size:13px; color:var(--text-body); line-height:1.6; margin:0;}
+.hacky-card-text strong{color:var(--text-dark);}
+
+/* ============ FORMULARIO ============ */
+.hacky-modal-form{display:flex; flex-direction:column; gap:16px; width:100%;}
+.hacky-form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.hacky-modal-field{display:flex; flex-direction:column; gap:6px; min-width:0;}
+.hacky-modal-field label{font-size:12px; font-weight:700; color:var(--text-dark);}
+.hacky-modal-field input, .hacky-modal-field select{
+  border:1.5px solid #e5e3e0; border-radius:10px; padding:10px 12px;
+  font-family:'Manrope', sans-serif; font-size:13.5px; color:var(--text-dark);
+  background:var(--bg); outline:none; transition:border-color .2s ease;
+}
+.hacky-modal-save{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:var(--magenta); color:#fff; border:none; border-radius:24px;
+  padding:12px 20px; font-weight:700; font-size:13.5px; cursor:pointer;
+  transition:background .2s ease;
+}
+.hacky-modal-save:hover{background:var(--magenta-deep);}
+.hacky-modal-save.copied{background:#8fd6ac; color:#1f5c3a;}
+
+.hacky-text-back{
+  display:inline-flex; align-items:center; gap:8px; background:none; border:none;
+  color:var(--text-body); font-weight:700; font-size:13.5px; cursor:pointer; padding:0;
+  transition:color .2s ease;
+}
+.hacky-text-back:hover{color:var(--magenta);}
+.hacky-text-back i{font-size:12px;}
+
+.hacky-bottom-actions{
+  margin-top:auto; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+
+.hacky-summary-empty{
+  font-size:13px; color:var(--text-body); font-style:italic;
+  padding:32px 16px; text-align:center; line-height:1.6;
+  border:1.5px dashed #e5e3e0; border-radius:14px;
+}
+
+/* ============ SELECTOR GENERAL / PERSONAS ============ */
+.hacky-view-toggle{
+  position:relative; display:inline-flex; width:fit-content;
+  background:#ece9e6; border:1px solid #e2ded8; border-radius:999px; padding:3px;
+}
+.hacky-view-toggle-thumb{
+  position:absolute; top:3px; left:3px; width:calc(50% - 3px); height:calc(100% - 6px);
+  background:var(--magenta); border-radius:999px; box-shadow:0 1px 4px rgba(0,0,0,.18);
+  transition:transform .3s cubic-bezier(.65,0,.35,1); z-index:0;
+}
+.hacky-view-toggle-btn{
+  position:relative; z-index:1; flex:1; border:none; background:none; border-radius:999px; padding:8px 22px;
+  font-family:'Manrope', sans-serif; font-size:12.5px; font-weight:600; color:#8a8a8a;
+  cursor:pointer; transition:color .2s ease;
+}
+.hacky-view-toggle-btn:hover{color:var(--magenta-deep);}
+.hacky-view-toggle-btn.is-active{color:#fff; font-weight:700;}
+
+/* ============ FILTROS (vista Personas) ============ */
+.hacky-filters-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.hacky-filters-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--bg); border:1px solid #e2ded8; border-radius:999px;
+  padding:9px 16px; font-family:'Manrope', sans-serif; font-size:12.5px; font-weight:700;
+  color:var(--text-dark); cursor:pointer; transition:background .2s ease, color .2s ease, border-color .2s ease;
+}
+.hacky-filters-btn[hidden]{display:none;}
+.hacky-filters-btn i{font-size:11px; color:var(--magenta);}
+.hacky-filters-btn:hover{border-color:var(--pink-soft); color:var(--magenta-deep);}
+.hacky-filters-btn.is-active{background:var(--magenta); border-color:var(--magenta); color:#fff;}
+.hacky-filters-btn.is-active i{color:#fff;}
+.hacky-filters-panel{display:flex; flex-wrap:wrap; gap:8px;}
+.hacky-filters-panel[hidden]{display:none;}
+.hacky-filter-chip{
+  background:var(--bg); border:1.5px solid #e5e3e0; border-radius:999px;
+  padding:8px 16px; font-family:'Manrope', sans-serif; font-size:12.5px; font-weight:700;
+  color:var(--text-dark); cursor:pointer; transition:background .2s ease, color .2s ease, border-color .2s ease;
+}
+.hacky-filter-chip:hover{border-color:var(--pink-soft);}
+.hacky-filter-chip.is-active{background:var(--magenta); border-color:var(--magenta); color:#fff;}
+
+.hacky-filter-custom{display:flex; align-items:center; gap:8px;}
+.hacky-filter-custom[hidden]{display:none;}
+.hacky-filter-custom input{
+  width:78px; border:1.5px solid #e5e3e0; border-radius:10px; padding:8px 10px;
+  font-family:'Manrope', sans-serif; font-size:12.5px; color:var(--text-dark); background:var(--bg); outline:none;
+}
+.hacky-filter-custom span{color:var(--text-body); font-weight:700;}
+.hacky-filter-custom .hacky-modal-save{padding:8px 16px; font-size:12.5px;}
+
+/* ============ PASO 2: VISTA PREVIA ============ */
+/* Sin altura fija: la fila crece según el más alto de los dos (normalmente
+   el visualizador), y el otro se estira (align-items:stretch) hasta esa
+   misma altura, así el borde inferior de "Datos adicionales" coincide con
+   el borde inferior del visualizador. */
+.hacky-step-view--preview{align-items:stretch; gap:clamp(64px,6vw,96px);}
+.hacky-actions-card{min-height:0;}
+.hacky-plantilla-label{
+  font-size:13px; font-weight:800; letter-spacing:.4px;
+  color:var(--magenta); text-transform:uppercase;
+}
+.hacky-preview-wrap{
+  width:100%; align-self:start;
+  display:flex; justify-content:center;
+}
+.hacky-preview-card{
+  position:relative; padding:0; overflow:hidden; gap:0;
+}
+.hacky-preview{
+  overflow:visible; padding:20px; background:#faf9f8;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* ============ MARCO 16:9 ============ */
+.hacky-preview-scale-outer{overflow:hidden; flex:0 0 auto;}
+/* El ancho y alto reales los pone JS (FRAME_WIDTH/FRAME_HEIGHT en
+   informes-hacky.js) para que nunca queden desincronizados de esas
+   constantes; estos valores son solo un respaldo por si el JS no ha
+   corrido todavía. */
+.hacky-report-frame{
+  width:960px; height:540px; overflow:hidden; box-sizing:border-box; position:relative;
+}
+
+/* ============ VISTA "PERSONAS" (tabla) ============ */
+.hacky-people-view{
+  position:absolute; inset:0; background:#fff; border-radius:20px;
+  display:flex; flex-direction:column; box-sizing:border-box; padding:20px 24px;
+  box-shadow:0 2px 14px rgba(0,0,0,.05); font-family:'Manrope', sans-serif;
+}
+.hacky-people-table-wrap{
+  flex:1; min-height:0; overflow-y:auto; border-radius:12px; border:1px solid #f0eeec;
+}
+.hacky-people-table{width:100%; border-collapse:collapse; font-size:12px;}
+.hacky-people-table thead th{
+  position:sticky; top:0; background:var(--pink-pale); color:var(--magenta-deep);
+  font-size:10.5px; text-transform:uppercase; font-weight:800; text-align:center; vertical-align:middle; padding:10px 12px;
+}
+.hacky-people-table tbody td{padding:8px 12px; border-top:1px solid #f0eeec; color:var(--text-dark); text-align:center; vertical-align:middle;}
+.hacky-people-table tbody tr:nth-child(even){background:#faf9f8;}
+.hacky-people-empty{padding:32px 16px; text-align:center; font-style:italic; color:var(--text-body); font-size:13px;}
+
+/* ============ INFORME (contenido embebido) ============ */
+.hacky-report{
+  background:#fff url('Recursos/Fondo.png') no-repeat top center / cover;
+  border-radius:20px; padding:22px 24px; font-family:'Manrope', sans-serif;
+  box-shadow:0 2px 14px rgba(0,0,0,.05); box-sizing:border-box;
+  position:absolute; top:0; left:0; width:960px;
+}
+/* html2canvas tiene un bug conocido: en cajas con box-shadow + border-radius
+   a veces no pinta el color de fondo (se ve el patrón de atrás en vez de la
+   tarjeta blanca). Al capturar para copiar/descargar como imagen se quitan
+   las sombras (muy sutiles de todas formas) para evitarlo, y se reemplazan
+   por un borde delgado para que el contenedor se siga notando. */
+.hacky-capturing, .hacky-capturing *{box-shadow:none !important;}
+.hacky-capturing .hacky-kpi-group,
+.hacky-capturing .hacky-kpi-pill,
+.hacky-capturing .hacky-report-panel--teams{
+  border:1px solid #f0e6ed;
+}
+/* Mismo problema en los textos: html2canvas no centra por flexbox, así que
+   el "leading" extra que reserva cada línea (line-height por defecto del
+   navegador) empuja las etiquetas y valores hacia abajo dentro de su
+   contenedor. Achicar el line-height deja el bloque de texto centrado. */
+.hacky-capturing .k-label{line-height:1.15;}
+.hacky-capturing .k-value{line-height:1;}
+/* El "1/2/3" del podio tiene el mismo problema; cada bloque mide distinto
+   (74/58/48px), así que se iguala el line-height al alto real de cada uno
+   para que el número quede centrado en altura dentro de su cuadro. */
+.hacky-capturing .hacky-report-podium-item[data-rank="1"] .hacky-report-podium-num{line-height:74px;}
+.hacky-capturing .hacky-report-podium-item[data-rank="2"] .hacky-report-podium-num{line-height:58px;}
+.hacky-capturing .hacky-report-podium-item[data-rank="3"] .hacky-report-podium-num{line-height:48px;}
+/* Solo al capturar (no en el visualizador): el badge "Hacky" se ve grande
+   y alto respecto al título "Informe semanal". */
+.hacky-capturing .hacky-report-badge{height:32px; margin-top:20px;}
+/* Aun con lo anterior, el bloque de ícono+título+dato queda más abajo del
+   centro real del contenedor con borde. Se sube el contenido (no el
+   contenedor, que debe quedarse donde está) solo en los KPI de arriba;
+   "Progresos por equipo" y "Top 10 Puntaje" no se tocan. */
+.hacky-capturing .hacky-kpi-cell,
+.hacky-capturing .hacky-kpi-side-item,
+.hacky-capturing .hacky-kpi-pill--outline > .hacky-icon-box,
+.hacky-capturing .hacky-kpi-pill--outline > div{
+  transform:translateY(-6px);
+}
+/* El glifo de Font Awesome vive en el pseudo-elemento ::before, y
+   html2canvas no siempre respeta el align-items/justify-content del
+   flexbox para ese pseudo-elemento; se centra con geometría pura para que
+   quede a la mitad de .hacky-icon-box tanto horizontal como vertical. */
+.hacky-capturing .hacky-icon-box i{position:relative; display:block;}
+.hacky-capturing .hacky-icon-box i::before{
+  position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);
+  line-height:1; margin:0;
+}
+.hacky-report-team-solo{
+  text-align:center; border:1.5px solid #f0eeec; border-radius:16px; padding:24px;
+  margin-top:auto; margin-bottom:auto;
+}
+.hacky-report-team-solo .hacky-report-team-name{font-size:15px; margin-bottom:14px;}
+.hacky-report-team-solo .hacky-report-team-bar-track{height:14px;}
+.hacky-report-team-solo .hacky-report-team-pct{font-size:20px; width:auto;}
+.hacky-report-head{text-align:center; margin-bottom:20px;}
+.hacky-report-date{font-size:13px; font-weight:800; color:var(--text-body); letter-spacing:.3px;}
+.hacky-report-title-row{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:6px; white-space:nowrap;}
+.hacky-report-title{font-size:24px; font-weight:800; color:var(--text-dark); margin:0;}
+.hacky-report-badge{height:42px; width:auto; display:block;}
+/* ---- usuarios/en proceso/no iniciado + horas/cápsulas/módulos/evaluaciones
+   a la izquierda; la tarjeta azul ocupa el alto completo de ambas filas ---- */
+.hacky-report-toprow{display:flex; align-items:stretch; gap:14px; margin-bottom:16px;}
+.hacky-kpi-left{flex:1 1 0; display:flex; flex-direction:column; gap:14px; min-width:0;}
+.hacky-kpi-group{
+  flex:1 1 0; background:#fff; border-radius:40px; padding:14px 8px;
+  display:flex; align-items:center; box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+.hacky-kpi-cell{flex:1 1 0; display:flex; align-items:center; justify-content:center; gap:12px; padding:0 14px;}
+.hacky-kpi-divider{width:1px; align-self:stretch; background:#ece7e3; flex:0 0 auto;}
+.hacky-kpi-cell i{font-size:22px; line-height:1; flex:0 0 auto;}
+.hacky-kpi-cell .k-label{font-size:9.5px; font-weight:800; text-transform:uppercase; color:#8b8b8b; line-height:1.25; letter-spacing:.2px;}
+.hacky-kpi-cell .k-value{font-size:24px; font-weight:800; line-height:1.15;}
+.hacky-kpi-cell--magenta i, .hacky-kpi-cell--magenta .k-value{color:var(--magenta);}
+.hacky-kpi-cell--teal i, .hacky-kpi-cell--teal .k-value{color:#17a689;}
+.hacky-kpi-cell--red i, .hacky-kpi-cell--red .k-value{color:#ef5a3c;}
+
+.hacky-kpi-pill{
+  flex:1 1 0; background:#fff; border-radius:40px; padding:14px 20px;
+  display:flex; align-items:center; gap:12px; box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+.hacky-kpi-pill i{font-size:22px; line-height:1; flex:0 0 auto;}
+.hacky-kpi-pill .k-label{font-size:9.5px; font-weight:800; text-transform:uppercase; color:#8b8b8b; line-height:1.25; letter-spacing:.2px;}
+.hacky-kpi-pill .k-value{font-size:24px; font-weight:800; line-height:1.15;}
+
+.hacky-kpi-side{
+  flex:0 0 220px; background:#e6f1fb; border-radius:22px; padding:16px 18px;
+  display:flex; flex-direction:column; justify-content:center; align-items:stretch; gap:16px;
+}
+.hacky-kpi-side-divider{height:1px; background:#c9ddf1; flex:0 0 auto;}
+.hacky-kpi-side-item{display:flex; align-items:center; justify-content:center; gap:10px; text-align:left;}
+.hacky-kpi-side-item i{font-size:18px; line-height:1; color:#3f80c4; flex:0 0 auto;}
+.hacky-kpi-side .k-label{font-size:9px; font-weight:800; text-transform:uppercase; color:#5b8fc7; line-height:1.25;}
+.hacky-kpi-side .k-value{font-size:17px; font-weight:800; color:#2f6fb0;}
+
+/* ---- fila 2: horas / cápsulas / módulos / evaluaciones ---- */
+.hacky-report-row2{display:flex; gap:14px;}
+.hacky-kpi-pill--outline{flex:1 1 0; border-radius:40px;}
+.hacky-icon-box{width:30px; display:flex; align-items:center; justify-content:center; flex:0 0 auto;}
+.hacky-icon-box i{font-size:24px; line-height:1; color:var(--magenta);}
+.hacky-kpi-pill--outline .k-value{color:var(--text-dark); font-size:20px;}
+
+/* Altura mínima fija: si el equipo filtrado tiene poca gente, "Progreso del
+   equipo" y el Top 10 quedan más cortos, y sin esto el informe entero se
+   reescala más grande para llenar el marco (cambia de tamaño según el
+   equipo). Con min-height siempre reservan el mismo espacio que la vista
+   de todos los equipos, tengan o no tanto contenido para llenarlo. */
+.hacky-report-panels{display:grid; grid-template-columns:1.6fr 1fr; gap:16px; min-height:340px;}
+.hacky-report-panel{
+  border-radius:22px; padding:18px 20px; box-sizing:border-box; height:100%;
+  display:flex; flex-direction:column;
+}
+.hacky-report-panel--teams{background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.04);}
+.hacky-report-panel--top10{background:#fbf1e2;}
+.hacky-report-panel-title{font-size:19px; font-weight:800; color:var(--magenta); text-align:center; margin:0 0 16px;}
+.hacky-report-teams{display:grid; grid-template-columns:1fr 1fr; gap:0 20px;}
+.hacky-report-team{margin-bottom:10px;}
+.hacky-report-team-name{font-size:10.5px; font-weight:800; color:var(--text-dark); text-transform:uppercase; margin-bottom:3px;}
+.hacky-report-team-bar{display:flex; align-items:center; gap:8px;}
+.hacky-report-team-bar-track{flex:1; height:7px; border-radius:6px; background:#e6e1f5; overflow:hidden;}
+.hacky-report-team-bar-fill{height:100%; background:var(--magenta); border-radius:6px;}
+.hacky-report-team-pct{font-size:11.5px; font-weight:700; color:var(--text-dark); flex:0 0 auto; width:34px; text-align:right;}
+.hacky-report-podium{display:flex; align-items:flex-end; justify-content:center; gap:8px; margin-bottom:14px;}
+.hacky-report-podium-item{text-align:center; font-size:11px; font-weight:800; color:#262626; text-transform:uppercase; line-height:1.25; width:72px;}
+.hacky-report-podium-num{
+  border-radius:10px; display:flex; align-items:center; justify-content:center;
+  font-size:22px; font-weight:800; color:#262626; margin-top:6px;
+}
+.hacky-report-podium-item[data-rank="1"] .hacky-report-podium-num{height:74px; background:#E9C24B;}
+.hacky-report-podium-item[data-rank="2"] .hacky-report-podium-num{height:58px; background:#C9C4C0;}
+.hacky-report-podium-item[data-rank="3"] .hacky-report-podium-num{height:48px; background:#C17B4B;}
+.hacky-report-rest{list-style:none; margin:0 auto; padding:0; width:232px; display:flex; flex-direction:column;}
+.hacky-report-rest li{
+  display:flex; align-items:center; font-size:11.5px; font-weight:800; text-transform:uppercase;
+  color:#262626; padding:7px 0; border-bottom:1px solid #efe2ce;
+}
+.hacky-report-rest li:last-child{border-bottom:none;}
+.hacky-report-rest li span:first-child{flex:0 0 auto;}
+.hacky-report-rest li span:last-child{flex:1; text-align:right;}
+
+/* ============ ENVIAR ============ */
+.hacky-actions-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px;}
+.hacky-actions-row .hacky-modal-save, .hacky-actions-row .hacky-download-btn{
+  width:100%; border-radius:12px; padding:13px 16px; font-size:13px; letter-spacing:.1px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+.hacky-download-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:#fff; color:var(--text-dark); border:1px solid #eadde3;
+  font-weight:600; cursor:pointer;
+  transition:border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.hacky-download-btn:hover{border-color:var(--pink-soft); color:var(--magenta-deep); box-shadow:0 2px 6px rgba(0,0,0,.06);}
+.hacky-dest-card{max-width:560px;}
+.hacky-dest-area{
+  width:100%; border:1.5px solid #e5e3e0; border-radius:10px; padding:12px 14px;
+  font-family:'Manrope', sans-serif; font-size:13.5px; color:var(--text-dark);
+  background:var(--bg); outline:none; resize:vertical; transition:border-color .2s ease; line-height:1.6;
+}
+
+/* ============ VOLVER (debajo de los pasos, alineado a la izquierda) ============ */
+.page-back-btn{
+  margin-top:16px;
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--text-body); font-weight:700; font-size:14px; transition:color .2s ease;
+}
+.page-back-btn i{font-size:12px;}
+.page-back-btn:hover{color:var(--magenta);}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .hacky-page{padding:24px 20px 40px; min-height:0;}
+  .hacky-step-view, .hacky-step-view--preview{grid-template-columns:1fr; gap:24px; height:auto;}
+  .hacky-actions-card{height:auto;}
+}
+
+@media(max-width:520px){
+  .hacky-steps-card{padding:10px; gap:12px;}
+  .hacky-step{width:76px; height:76px; font-size:30px;}
+  .hacky-form-row{grid-template-columns:1fr;}
+  .hacky-actions-row{grid-template-columns:1fr; gap:10px;}
+}

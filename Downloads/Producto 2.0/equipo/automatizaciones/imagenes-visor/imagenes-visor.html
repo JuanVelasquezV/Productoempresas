@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imágenes de Visor · Célula 2 | Comfama</title>
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../../shared/header.css">
+<link rel="stylesheet" href="../../../shared/tour.css">
+<link rel="stylesheet" href="imagenes-visor.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img class="logo" src="../../../Logo Comfama/Logo.webp" alt="Comfama">
+    <div class="divider"></div>
+    <div class="page-title">Equipo <span>Producto Empresas</span></div>
+  </div>
+  <nav class="top-menu" id="topMenu">
+    <a href="../../../general/general.html"><i class="fa-solid fa-house"></i> General</a>
+    <a href="../../../herramientas/herramientas.html" class="nav-tool">Herramientas</a>
+    <a href="../../../operatividad/operatividad.html" class="nav-tool">Operatividad</a>
+    <a href="../../equipo.html" class="nav-tool active">Equipo</a>
+  </nav>
+  <a class="pill-btn" href="https://www.comfama.com/empresas/" target="_blank" rel="noopener">Negocio Empresas</a>
+</header>
+
+<main class="visor-page">
+  <div class="visor-content">
+    <div class="visor-layout">
+      <div class="visor-info" id="visorInfo">
+        <h1><span class="line-deep">Imágenes de</span> <span class="line-bright">Visor</span></h1>
+        <p><strong>Renombrar tus imágenes del Visor es muy fácil:</strong> sube el Excel y el ZIP de imágenes, y descarga todo listo: imágenes renombradas, Excel actualizado y Formato de Actualización de Fotos.</p>
+
+        <div class="visor-steps-label">PASOS A SEGUIR</div>
+        <div class="visor-steps-row">
+          <div class="visor-steps-card" id="visorStepsCard">
+            <div class="visor-step visor-step--split" data-step="1">
+              <span class="visor-step-number">1</span>
+              <div class="visor-step-halves">
+                <a class="visor-step-half" id="visorBdLink" href="https://comfamaadm-my.sharepoint.com/:x:/r/personal/mariagallo_comfama_com_co/_layouts/15/doc2.aspx?sourcedoc=%7B11142D5F-72E7-4666-933E-E042E3F874C8%7D&amp;file=Seguimiento_BD_Imagenes_Visor_Sales.xlsx&amp;action=default&amp;mobileredirect=true&amp;DefaultItemOpen=1" target="_blank" rel="noopener">BD</a>
+                <span class="visor-step-half" id="visorSubirExcelHalf">Subir</span>
+              </div>
+            </div>
+            <div class="visor-step" data-step="2"><span class="visor-step-number">2</span><span class="visor-step-hover">Subir imágenes</span></div>
+            <div class="visor-step" data-step="3"><span class="visor-step-number">3</span><span class="visor-step-hover">Descargar</span></div>
+          </div>
+          <button type="button" class="visor-step-trash" id="visorStepTrash" title="Borrar lo cargado" aria-label="Borrar lo cargado"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <a class="page-back-btn" href="../../../operatividad/operatividad.html"><i class="fa-solid fa-arrow-left"></i> Volver</a>
+      </div>
+
+      <input type="file" id="visorExcelInput" accept=".xlsx,.xls" hidden>
+      <input type="file" id="visorZipInput" accept=".zip" hidden>
+
+      <!-- PASO 3: Resultado -->
+      <div class="visor-step-view" id="visorResultView" hidden>
+        <div class="visor-summary-row" id="visorSummaryCard"></div>
+
+        <div class="visor-table-card">
+          <div class="visor-table-wrap">
+            <table class="visor-table" id="visorTable">
+              <thead>
+                <tr>
+                  <th>Imagen original</th>
+                  <th>Coincidencia en Excel</th>
+                  <th>Código SALES</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="visorTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="visor-result-footer">
+          <button type="button" class="visor-text-back" data-back><i class="fa-solid fa-arrow-left"></i> Volver</button>
+          <div class="visor-result-actions">
+            <button type="button" class="visor-modal-save" id="visorDownloadAllBtn"><i class="fa-solid fa-download"></i> Descargar imágenes + Excel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="../../../shared/tour.js"></script>
+<script src="../../../shared/page-transition.js"></script><script src="../../../shared/fit-to-viewport.js"></script>
+<script src="recursos/formato-sales-portafolio-data.js"></script>
+<script src="imagenes-visor.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
+</body>
+</html>

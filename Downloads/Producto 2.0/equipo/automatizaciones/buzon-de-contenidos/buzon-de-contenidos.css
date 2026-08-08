@@ -1,0 +1,328 @@
+html, body{height:100%;}
+body{display:flex; flex-direction:column; height:100dvh; overflow:hidden;}
+header{flex:0 0 auto;}
+@keyframes pageFadeIn{
+  from{opacity:0; transform:translateY(14px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.buzon-page{
+  max-width:1500px; margin:0 auto; padding:clamp(16px,3vh,40px) 40px clamp(16px,4vh,60px);
+  flex:1 1 auto; min-height:0; overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  animation:pageFadeIn .5s ease both;
+}
+.buzon-content{display:flex; width:100%; justify-content:center; transform-origin:center center;}
+
+.buzon-layout{display:grid; grid-template-columns:1fr; width:100%; justify-items:center;}
+
+/* ============ INFO (PORTADA) ============ */
+.buzon-info{display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center;}
+.buzon-info[hidden]{display:none;}
+.buzon-info .eyebrow{
+  font-family:'Playfair Display', serif; font-style:italic; font-weight:500;
+  color:var(--magenta); font-size:16px;
+}
+.buzon-info h1{
+  font-size:clamp(30px,4vw,44px); font-weight:800; line-height:1.05; margin:0; letter-spacing:-.6px;
+}
+.buzon-info h1 .line-deep{color:var(--magenta-deep);}
+.buzon-info h1 .line-bright{color:var(--magenta);}
+.buzon-info p{font-size:14.5px; color:var(--text-body); line-height:1.65; max-width:520px; margin:0;}
+.buzon-info p strong{color:var(--text-dark);}
+
+/* ============ PASOS (PORTADA) ============ */
+.buzon-steps-label{
+  font-size:13px; font-weight:800; letter-spacing:.4px;
+  color:var(--magenta); text-transform:uppercase; margin-top:28px; margin-bottom:16px;
+}
+.buzon-steps-row{display:flex; align-items:center; gap:20px; position:relative;}
+.buzon-steps-card{
+  flex:0 0 auto; display:flex; gap:22px;
+  background:var(--card); box-shadow:0 2px 10px rgba(0,0,0,.06); border-radius:26px; padding:16px;
+}
+.buzon-step-trash{
+  position:absolute; left:100%; bottom:0; margin-left:20px;
+  flex:0 0 auto; width:52px; height:52px; border-radius:16px;
+  background:var(--card); border:none; color:var(--magenta);
+  display:flex; align-items:center; justify-content:center; font-size:17px; cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.06);
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.buzon-step-trash:hover{color:var(--magenta-deep); transform:translateY(-3px);}
+.buzon-step{
+  position:relative; flex:0 0 auto; width:112px; height:112px; border-radius:20px; background:var(--pink-pale);
+  color:var(--magenta-deep); display:flex; align-items:center; justify-content:center;
+  font-size:42px; font-weight:800; cursor:pointer;
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.buzon-step:hover{transform:translateY(-3px);}
+.buzon-step.is-active{background:var(--magenta); color:#fff;}
+
+.buzon-step-number, .buzon-step-hover{transition:opacity .15s ease;}
+.buzon-step-hover{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  text-align:center; line-height:1.2; padding:0 8px; font-size:13px; font-weight:800; opacity:0;
+}
+.buzon-step:hover:has(.buzon-step-hover) .buzon-step-number{opacity:0;}
+.buzon-step:hover .buzon-step-hover{opacity:1;}
+
+/* ============ ESTRUCTURA DE CADA PASO ============ */
+.buzon-step-view{
+  display:grid; grid-template-columns:1fr 1fr; gap:64px; width:100%; align-items:start;
+  animation:pageFadeIn .35s ease both;
+}
+.buzon-step-view[hidden]{display:none;}
+.buzon-step-view--preview{grid-template-columns:340px minmax(0,600px); justify-content:center;}
+.buzon-step-view--dest{grid-template-columns:1fr; justify-items:center;}
+
+.buzon-view-head{
+  grid-column:1 / -1; display:flex; align-items:flex-start; gap:20px; margin-bottom:4px;
+}
+.buzon-view-head-text{display:flex; flex-direction:column; gap:4px;}
+.buzon-view-eyebrow{
+  font-family:'Playfair Display', serif; font-style:italic; font-weight:500;
+  color:var(--magenta); font-size:15px;
+}
+.buzon-view-title{font-size:24px; font-weight:800; color:var(--magenta-deep); margin:0; letter-spacing:-.4px;}
+.buzon-view-hint{font-size:13.5px; color:var(--text-body); line-height:1.6; margin:2px 0 0; max-width:640px;}
+
+.buzon-form-back{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; background:var(--card); color:var(--magenta-deep);
+  border:none; border-radius:20px; padding:10px 18px; font-weight:700; font-size:13.5px; cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.06); transition:background .2s ease, color .2s ease; margin-top:4px;
+}
+.buzon-form-back:hover{background:var(--pink-pale); color:var(--magenta);}
+
+/* ============ TARJETAS ============ */
+.buzon-card{
+  background:var(--card); border-radius:20px; box-shadow:0 2px 14px rgba(0,0,0,.05);
+  padding:24px; display:flex; flex-direction:column; gap:16px; width:100%; min-width:0;
+}
+.buzon-form-plain{
+  display:flex; flex-direction:column; gap:16px; width:100%; min-width:0;
+}
+.buzon-card-title{
+  display:flex; align-items:center; gap:10px;
+  font-size:14px; font-weight:800; color:var(--magenta-deep);
+  padding-bottom:12px; border-bottom:1px solid #f0eeec;
+}
+.buzon-card-title i{color:var(--magenta); font-size:13px;}
+.buzon-card-title span{color:var(--text-body); font-weight:600;}
+.buzon-card-text{font-size:13px; color:var(--text-body); line-height:1.6; margin:0;}
+.buzon-card-text strong{color:var(--text-dark);}
+
+/* ============ FORMULARIO ============ */
+.buzon-modal-form{display:flex; flex-direction:column; gap:16px; width:100%;}
+.buzon-form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.buzon-modal-field{display:flex; flex-direction:column; gap:6px; min-width:0;}
+.buzon-modal-field label{font-size:12px; font-weight:700; color:var(--text-dark);}
+.buzon-modal-field input, .buzon-modal-field select, .buzon-modal-field textarea{
+  border:1.5px solid #e5e3e0; border-radius:10px; padding:10px 12px;
+  font-family:'Manrope', sans-serif; font-size:13.5px; color:var(--text-dark);
+  background:var(--bg); outline:none; transition:border-color .2s ease; resize:vertical;
+}
+.buzon-modal-save{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:var(--magenta); color:#fff; border:none; border-radius:24px;
+  padding:12px 20px; font-weight:700; font-size:13.5px; cursor:pointer;
+  transition:background .2s ease;
+}
+.buzon-modal-save:hover{background:var(--magenta-deep);}
+.buzon-modal-save.copied{background:#8fd6ac; color:#1f5c3a;}
+
+.buzon-form-actions{display:flex; align-items:center; justify-content:space-between; gap:18px;}
+.buzon-text-back{
+  display:inline-flex; align-items:center; gap:8px; background:none; border:none;
+  color:var(--text-body); font-weight:700; font-size:13.5px; cursor:pointer; padding:0;
+  transition:color .2s ease;
+}
+.buzon-text-back:hover{color:var(--magenta);}
+.buzon-text-back i{font-size:12px;}
+
+/* ============ EDITOR ============ */
+.buzon-editor-toolbar{
+  display:flex; align-items:center; flex-wrap:wrap; gap:4px;
+  background:var(--bg); border:1.5px solid #e5e3e0; border-bottom:none;
+  border-radius:10px 10px 0 0; padding:8px 10px;
+}
+.buzon-editor-toolbar button{
+  width:32px; height:32px; border:none; border-radius:8px; background:none;
+  color:var(--text-dark); font-size:13px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:background .15s ease, color .15s ease;
+}
+.buzon-editor-toolbar button:hover{background:var(--pink-pale); color:var(--magenta);}
+.buzon-toolbar-sep{width:1px; height:20px; background:#e5e3e0; margin:0 4px;}
+.buzon-toolbar-color{
+  position:relative; width:32px; height:32px; border-radius:8px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  color:var(--text-dark); font-size:13px; transition:background .15s ease, color .15s ease;
+}
+.buzon-toolbar-color:hover{background:var(--pink-pale); color:var(--magenta);}
+.buzon-toolbar-color input[type="color"]{position:absolute; inset:0; opacity:0; cursor:pointer;}
+.buzon-toolbar-table{
+  display:inline-flex; align-items:center; gap:8px; padding:0 8px;
+  color:var(--text-dark); font-size:13px;
+}
+.buzon-toolbar-table input[type="range"]{width:90px; accent-color:var(--magenta); cursor:pointer;}
+.buzon-toolbar-table span{font-size:11px; font-weight:700; color:var(--text-body); min-width:34px;}
+.buzon-editor{
+  border:1.5px solid #e5e3e0; border-radius:0 0 10px 10px; padding:14px;
+  font-family:'Manrope', sans-serif; font-size:13.5px; color:var(--text-dark);
+  background:#fff; outline:none; height:clamp(140px,30vh,280px); overflow-y:auto;
+  transition:border-color .2s ease; line-height:1.6;
+}
+.buzon-editor:empty::before{content:attr(data-placeholder); color:#a5a5a5; pointer-events:none;}
+.buzon-editor img{max-width:100%; height:auto;}
+.buzon-editor table{border-collapse:collapse; max-width:100%;}
+.buzon-editor table td, .buzon-editor table th{border:1px solid #cfcfcf; padding:4px 8px;}
+.buzon-editor a{color:var(--magenta); text-decoration:underline;}
+
+/* ============ LISTA DE CONTENIDOS ============ */
+.buzon-list-panel{height:clamp(280px,58vh,560px);}
+.buzon-items-list{
+  list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;
+  overflow-y:auto; flex:1; min-height:0;
+}
+.buzon-items-empty{
+  font-size:13px; color:var(--text-body); font-style:italic;
+  padding:32px 16px; text-align:center; line-height:1.6;
+  border:1.5px dashed #e5e3e0; border-radius:14px;
+}
+.buzon-item-row{
+  display:flex; align-items:center; gap:12px;
+  border:1px solid #eceae7; border-radius:14px; padding:12px 14px; background:var(--bg);
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.buzon-item-row:hover{box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.buzon-item-row.is-editing{background:var(--pink-pale);}
+.buzon-item-pos{
+  flex:0 0 auto; width:28px; height:28px; border-radius:9px; background:var(--magenta); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;
+}
+.buzon-item-info{flex:1; min-width:0;}
+.buzon-item-info h4{font-size:13px; font-weight:800; color:var(--text-dark); margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.buzon-item-info span{font-size:11px; color:var(--magenta); font-weight:700;}
+.buzon-item-actions{display:flex; gap:2px;}
+.buzon-item-actions button{
+  width:28px; height:28px; border:none; border-radius:8px; background:none;
+  color:var(--text-body); font-size:12px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:background .15s ease, color .15s ease;
+}
+.buzon-item-actions button:hover{background:var(--pink-pale); color:var(--magenta);}
+.buzon-item-actions button:disabled{opacity:.3; cursor:default;}
+.buzon-item-actions button:disabled:hover{background:none; color:var(--text-body);}
+
+/* ============ PASO 2: VISTA PREVIA ============ */
+.buzon-step-view--preview{align-items:stretch; height:clamp(380px,68vh,640px); grid-template-rows:minmax(0,1fr); gap:clamp(64px,6vw,96px);}
+.buzon-actions-card{height:100%; min-height:0;}
+
+.buzon-plantilla-label{
+  font-size:13px; font-weight:800; letter-spacing:.4px;
+  color:var(--magenta); text-transform:uppercase;
+}
+.buzon-enviar-label{margin-top:clamp(16px,5vh,48px);}
+
+.buzon-color-copy{
+  position:absolute; bottom:16px; right:16px; z-index:2;
+  display:inline-flex; align-items:center; gap:9px;
+  background:#fff; border:1px solid #eadde3; border-radius:10px;
+  padding:9px 14px 9px 10px; font-size:12.5px; font-weight:600; color:var(--text-dark);
+  cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.1);
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.buzon-color-copy:hover{border-color:var(--pink-soft); box-shadow:0 3px 10px rgba(0,0,0,.14);}
+.buzon-color-copy.copied{border-color:#8fd6ac; color:#1f5c3a;}
+.buzon-color-swatch{
+  width:15px; height:15px; border-radius:5px; background:#E71D73; flex:0 0 auto;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);
+}
+.buzon-plantilla-row{display:flex; gap:16px;}
+.buzon-plantilla-card{
+  width:112px; border-radius:20px; overflow:hidden; cursor:pointer;
+  background:var(--card); box-shadow:0 2px 10px rgba(0,0,0,.06);
+  border:2px solid transparent; transition:border-color .2s ease, transform .2s ease;
+}
+.buzon-plantilla-card:hover{transform:translateY(-2px);}
+.buzon-plantilla-card.is-selected[data-plantilla="martes"]{border-color:#B7AEEA;}
+.buzon-plantilla-card.is-selected[data-plantilla="jueves"]{border-color:#7FC8BC;}
+.buzon-plantilla-card.is-selected[data-plantilla="extraordinario"]{border-color:var(--pink-soft);}
+.buzon-plantilla-tag{
+  padding:12px 4px; text-align:center; font-size:11px; font-weight:800;
+  letter-spacing:.3px; color:var(--text-dark); text-transform:uppercase; background:var(--card);
+}
+.buzon-plantilla-number{
+  height:92px; display:flex; align-items:center; justify-content:center;
+  font-size:38px; font-weight:800; color:#262626;
+}
+.buzon-plantilla-number--martes{background:#B7AEEA;}
+.buzon-plantilla-number--jueves{background:#7FC8BC;}
+.buzon-plantilla-number--extra{background:var(--pink-soft);}
+.buzon-actions-card .buzon-text-back{margin-top:auto; padding-top:16px;}
+.buzon-actions-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:clamp(8px,2vh,20px);}
+.buzon-actions-row .buzon-modal-save, .buzon-actions-row .buzon-download-btn{
+  width:100%; border-radius:12px; padding:13px 16px; font-size:13px; letter-spacing:.1px;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+.buzon-actions-row .buzon-modal-save{
+  background:var(--magenta); border:1px solid var(--magenta);
+  transition:background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.buzon-actions-row .buzon-modal-save:hover{background:var(--magenta-deep); border-color:var(--magenta-deep); box-shadow:0 4px 10px rgba(227,28,130,.18);}
+.buzon-actions-row .buzon-modal-save.copied{background:#8fd6ac; border-color:#8fd6ac; color:#1f5c3a; box-shadow:0 1px 2px rgba(0,0,0,.04);}
+.buzon-download-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:#fff; color:var(--text-dark); border:1px solid #eadde3;
+  font-weight:600; cursor:pointer;
+  transition:border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.buzon-download-btn:hover{border-color:var(--pink-soft); color:var(--magenta-deep); box-shadow:0 2px 6px rgba(0,0,0,.06);}
+.buzon-preview-card{position:relative; padding:0; overflow:hidden; gap:0; height:100%; min-height:0;}
+.buzon-preview{flex:1; overflow-y:auto; padding:24px; min-height:0; background:#faf9f8;}
+.buzon-preview-scale-outer{overflow:hidden;}
+
+/* ============ PASO 3: DESTINATARIOS ============ */
+.buzon-dest-card{max-width:560px;}
+.buzon-dest-area{
+  width:100%; border:1.5px solid #e5e3e0; border-radius:10px; padding:12px 14px;
+  font-family:'Manrope', sans-serif; font-size:13.5px; color:var(--text-dark);
+  background:var(--bg); outline:none; resize:vertical; transition:border-color .2s ease; line-height:1.6;
+}
+
+/* ============ VOLVER (debajo de los pasos, alineado a la izquierda) ============ */
+.page-back-btn{
+  margin-top:16px;
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--text-body); font-weight:700; font-size:14px; transition:color .2s ease;
+}
+.page-back-btn i{font-size:12px;}
+.page-back-btn:hover{color:var(--magenta);}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .buzon-page{padding:24px 20px 40px; min-height:0;}
+  .buzon-step-view, .buzon-step-view--preview{grid-template-columns:1fr; gap:24px; height:auto;}
+  .buzon-view-head{flex-direction:column; gap:12px;}
+  .buzon-actions-card{height:auto;}
+  .buzon-preview-card{height:520px;}
+  .buzon-enviar-label{margin-top:28px;}
+  .buzon-actions-row{margin-top:14px;}
+  .buzon-actions-card .buzon-text-back{margin-top:24px; padding-top:0;}
+}
+
+@media(max-width:520px){
+  .buzon-steps-card{padding:10px; gap:12px;}
+  .buzon-step{width:76px; height:76px; font-size:30px;}
+  .buzon-form-row{grid-template-columns:1fr;}
+
+  .buzon-plantilla-row{gap:10px;}
+  .buzon-plantilla-card{width:80px; border-radius:16px;}
+  .buzon-plantilla-tag{padding:8px 4px; font-size:9.5px;}
+  .buzon-plantilla-number{height:64px; font-size:28px;}
+  .buzon-plantilla-label{font-size:12px;}
+  .buzon-enviar-label{margin-top:22px;}
+  .buzon-preview-card{height:420px;}
+  .buzon-actions-row{grid-template-columns:1fr; gap:10px;}
+}

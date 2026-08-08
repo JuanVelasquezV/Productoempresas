@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipo Producto Empresas | Comfama</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="shared/header.css">
+<link rel="stylesheet" href="shared/tour.css">
+<link rel="stylesheet" href="index/index.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img class="logo" src="Logo Comfama/Logo.webp" alt="Comfama">
+    <div class="divider"></div>
+    <div class="page-title">Equipo <span>Producto Empresas</span></div>
+  </div>
+  <nav class="top-menu" id="topMenu">
+    <a href="general/general.html"><i class="fa-solid fa-house"></i> General</a>
+    <a href="herramientas/herramientas.html" class="nav-tool">Herramientas</a>
+    <a href="operatividad/operatividad.html" class="nav-tool">Operatividad</a>
+    <a href="equipo/equipo.html" class="nav-tool">Equipo</a>
+  </nav>
+  <a class="pill-btn" href="https://www.comfama.com/empresas/" target="_blank" rel="noopener">Negocio Empresas</a>
+</header>
+
+<main class="hub">
+  <div class="hub-intro">
+    <div class="eyebrow">Producto Empresas</div>
+    <h1>¿Qué quieres ver?</h1>
+    <p>Elige una sección para navegar.</p>
+  </div>
+  <div class="hub-grid">
+    <a class="hub-card" href="general/general.html">
+      <div class="hub-card-icon"><i class="fa-solid fa-layer-group"></i></div>
+      <h3>General</h3>
+      <p>La presentación completa del equipo, portafolio y procesos de Producto Empresas.</p>
+    </a>
+    <a class="hub-card" href="equipo/equipo.html">
+      <div class="hub-card-icon"><i class="fa-solid fa-people-group"></i></div>
+      <h3>Equipo</h3>
+      <p>Las tres células que conforman el equipo y sus automatizaciones.</p>
+    </a>
+    <a class="hub-card" href="arquitectura/arquitectura.html">
+      <div class="hub-card-icon"><i class="fa-solid fa-building"></i></div>
+      <h3>Arquitectura 3D</h3>
+      <p>Visor interactivo de un complejo corporativo con iluminación y capas.</p>
+    </a>
+  </div>
+</main>
+
+<script src="shared/tour.js"></script>
+<script src="shared/page-transition.js"></script><script>
+initPageTour([
+  {
+    selector: '.hub-intro',
+    title: '¿Qué quieres ver?',
+    text: 'Este es el panel principal: desde aquí navegas a cada sección del equipo.'
+  },
+  {
+    selector: '.hub-grid',
+    title: 'Elige una sección',
+    text: 'Haz clic en una tarjeta para entrar a esa parte del sitio.'
+  }
+]);
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
+</body>
+</html>

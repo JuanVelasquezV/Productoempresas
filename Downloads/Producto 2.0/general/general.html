@@ -4,11 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Equipo Producto Empresas | Comfama</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="general.css">
+<link rel="stylesheet" href="../shared/cookie-consent.css">
 </head>
 <body>
 
@@ -19,11 +21,11 @@
     <div class="divider"></div>
     <div class="page-title">Equipo <span>Producto Empresas</span></div>
   </div>
-  <nav class="top-menu">
-    <a href="general.html" class="active">General</a>
-    <a href="../celula-1/celula-1.html">Célula 1</a>
-    <a href="../celula-2/celula-2.html">Célula 2</a>
-    <a href="../celula-3/celula-3.html">Célula 3</a>
+  <nav class="top-menu" id="topMenu">
+    <a href="general.html" class="active"><i class="fa-solid fa-house"></i> General</a>
+    <a href="../herramientas/herramientas.html" class="nav-tool">Herramientas</a>
+    <a href="../operatividad/operatividad.html" class="nav-tool">Operatividad</a>
+    <a href="../equipo/equipo.html" class="nav-tool">Equipo</a>
   </nav>
   <a class="pill-btn" href="https://www.comfama.com/empresas/" target="_blank" rel="noopener">Negocio Empresas</a>
 </header>
@@ -54,12 +56,13 @@
           <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Cristian Chaves.png" alt="Cristian Chaves"></div><h4>Cristian Chaves</h4><span>Profesional de Producto</span></div>
           <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Diego Echeverry.png" alt="Diego Echeverry"></div><h4>Diego Echeverry</h4><span>Profesional de Producto</span></div>
           <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Mariana Gonzales.png" alt="Mariana Gonzales"></div><h4>Mariana Gonzales</h4><span>Auxiliar Operativo</span></div>
+          <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Estefania Osorio.png" alt="Estefania Osorio"></div><h4>Estefania Osorio</h4><span>Profesional de Producto </span></div>
+          <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Lina Buritica.png" alt="Lina Buriticá"></div><h4>Lina Buriticá</h4><span>Profesional de Producto </span></div>
           <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Caterin Castrillon.png" alt="Caterin Castrillón"></div><h4>Caterin Castrillón</h4><span>Profesional de Producto</span></div>
-          <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Maria Adelaida Gallo.png" alt="Maria Adelaida Gallo"></div><h4>Maria Adelaida Gallo</h4><span>Profesional de Producto</span></div>
           <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Juan Velasquez.png" alt="Juan Velásquez"></div><h4>Juan Velásquez</h4><span>Aprendiz Productivo</span></div>
+          <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Maria Adelaida Gallo.png" alt="Maria Adelaida Gallo"></div><h4>Maria Adelaida Gallo</h4><span>Profesional de Producto</span></div>
           <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Maria Clara Gomez.png" alt="Maria Clara Gómez"></div><h4>Maria Clara Gómez</h4><span>Aprendiz Productivo</span></div>
-          <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Estefania Osorio.png" alt="Estefania Osorio"></div><h4>Estefania Osorio</h4><span>Profesional de Producto <br><em>(En licencia)</em></span></div>
-          <div class="team-card"><div class="avatar-block"><img src="../Fotos Integrantes/Lina Buritica.png" alt="Lina Buriticá"></div><h4>Lina Buriticá</h4><span>Profesional de Producto <br><em>(En pasantía)</em></span></div>
+
         </div>
         <button class="nav-arrow" id="teamNextBtn" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
@@ -484,6 +487,11 @@
 
 <!-- ===================== BOTTOM NAV ===================== -->
 <div class="bottom-nav">
+  <div class="legal-links">
+    <a href="../terminos-condiciones.html">Términos y Condiciones</a>
+    <span class="legal-links-dot">·</span>
+    <a href="../politica-cookies.html">Política de Cookies</a>
+  </div>
   <button class="nav-arrow" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
   <div class="dots" id="dots"></div>
   <button class="nav-arrow" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
@@ -491,6 +499,15 @@
 </div>
 
 <script src="general.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
+<script src="../shared/cookie-consent.js"></script>
+<script>
+  initCookieBanner('../politica-cookies.html');
+</script>
 
 </body>
 </html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operatividad · Equipo Producto Empresas | Comfama</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../shared/header.css">
+<link rel="stylesheet" href="../shared/tour.css">
+<link rel="stylesheet" href="operatividad.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img class="logo" src="../Logo Comfama/Logo.webp" alt="Comfama">
+    <div class="divider"></div>
+    <div class="page-title">Equipo <span>Producto Empresas</span></div>
+  </div>
+  <nav class="top-menu" id="topMenu">
+    <a href="../general/general.html"><i class="fa-solid fa-house"></i> General</a>
+    <a href="../herramientas/herramientas.html" class="nav-tool">Herramientas</a>
+    <a href="operatividad.html" class="nav-tool active">Operatividad</a>
+    <a href="../equipo/equipo.html" class="nav-tool">Equipo</a>
+  </nav>
+  <a class="pill-btn" href="https://www.comfama.com/empresas/" target="_blank" rel="noopener">Negocio Empresas</a>
+</header>
+
+<main class="auto-page">
+  <div class="auto-content">
+    <h1 class="page-heading">Conoce nuestras <span>Automatizaciones</span></h1>
+    <div class="slider-track">
+      <a class="slider-panel" href="../equipo/automatizaciones/imagenes-visor/imagenes-visor.html">
+        <i class="fa-solid fa-images"></i>
+        <div class="slider-panel-text">
+          <span class="slider-panel-title">Imágenes de Visor <small>· Célula 2</small></span>
+          <div class="slider-panel-desc-wrap"><p class="slider-panel-desc">Sube el Excel de seguimiento y las imágenes del Visor: la herramienta las relaciona con su Código SALES y te entrega las imágenes ya renombradas, junto con el Excel actualizado.</p></div>
+        </div>
+      </a>
+      <a class="slider-panel" href="../equipo/automatizaciones/buzon-de-contenidos/buzon-de-contenidos.html">
+        <i class="fa-solid fa-inbox"></i>
+        <button type="button" class="slider-panel-download" data-acta="../Actas/Acta-Automatizacion-Buzon-de-Contenidos.docx" title="Descargar acta"><span class="slider-panel-download-label">Descargar acta</span><i class="fa-solid fa-download"></i></button>
+        <div class="slider-panel-text">
+          <span class="slider-panel-title">Buzón de contenidos <small>· Célula 3</small></span>
+          <div class="slider-panel-desc-wrap"><p class="slider-panel-desc">Gestionar tu Buzón de Contenidos es muy fácil: agrega los datos de cada contenido y revisa el buzón listo para copiar y compartir.</p></div>
+        </div>
+      </a>
+      <a class="slider-panel slider-panel--gray" href="../equipo/automatizaciones/informes-hacky/informes-hacky.html">
+        <i class="fa-solid fa-chart-line"></i>
+        <button type="button" class="slider-panel-download" data-acta="../Actas/Acta-Automatizacion-Informes-Hacky.docx" title="Descargar acta"><span class="slider-panel-download-label">Descargar acta</span><i class="fa-solid fa-download"></i></button>
+        <div class="slider-panel-text">
+          <span class="slider-panel-title">Informes hacky <small>· Célula 3</small></span>
+          <div class="slider-panel-desc-wrap"><p class="slider-panel-desc">Generar tus informes de Hacky es muy fácil: solo sube el Excel, agrega los datos y la imagen se generará automáticamente.</p></div>
+        </div>
+      </a>
+      <a class="slider-panel slider-panel--pink" href="../equipo/automatizaciones/flujos-de-activacion/flujos-de-activacion.html">
+        <i class="fa-solid fa-diagram-project"></i>
+        <div class="slider-panel-text">
+          <span class="slider-panel-title">Flujos de Activación <small>· Célula 1</small></span>
+          <div class="slider-panel-desc-wrap"><p class="slider-panel-desc">Agrega las etapas de tu flujo, revisa el diagrama ya armado y descárgalo listo para compartir.</p></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</main>
+
+<script src="../shared/tour.js"></script>
+<script src="../shared/page-transition.js"></script><script src="../shared/fit-to-viewport.js"></script>
+<script src="operatividad.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+  }
+</script>
+</body>
+</html>
